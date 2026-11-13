@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Builder's Journey</title>
+<style>
+/* ===== THEME (CSS variables) ===== */
+:root{--bg:#030605;--bg2:#07110C;--sf:#0B1710;--g:#00FF7F;--em:#16A34A;--dg:#064E3B;--w:#F3F7F4;--mu:#87968D;--bd:rgba(0,255,127,.15);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}html,body{background:var(--bg);color:var(--w);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(0,255,127,.09),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:6px;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(var(--bg),transparent);flex-wrap:wrap}
+header b{font-size:11px;letter-spacing:.25em;color:var(--g);margin-right:auto}
+button,.btn{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--w);background:rgba(11,23,16,.8);border:1px solid var(--bd);padding:8px 12px;border-radius:99px;cursor:pointer;transition:.3s var(--ease)}
+button:hover,.btn:hover{border-color:var(--g);box-shadow:0 0 18px rgba(0,255,127,.25)}
+#prog{position:fixed;left:0;top:0;height:2px;background:var(--g);z-index:60;width:0;transition:width .8s var(--ease);box-shadow:0 0 12px var(--g)}
+#chap{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;font-size:11px;letter-spacing:.2em;color:var(--mu)}
+#pn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:none;gap:6px}
+body.pres #pn{display:flex}
+section{position:relative;z-index:1;min-height:100vh;padding:90px 6vw 70px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+body.pres section{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:auto;filter:blur(14px);transform:scale(1.04);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1.2s var(--ease)}
+body.pres section.on{opacity:1;pointer-events:auto;filter:none;transform:none}
+.lbl{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.02}h1{font-size:clamp(38px,8vw,110px)}h2{font-size:clamp(28px,5vw,64px)}
+p{color:var(--mu);line-height:1.7;max-width:70ch;font-size:clamp(14px,1.5vw,18px)}p.q{color:var(--w)}
+.rv>*{opacity:0;transform:translateY(30px);filter:blur(8px);transition:all 1.1s var(--ease)}
+.on .rv>*,body:not(.pres) .vis .rv>*{opacity:1;transform:none;filter:none}
+.rv>*:nth-child(2){transition-delay:.12s}.rv>*:nth-child(3){transition-delay:.24s}.rv>*:nth-child(4){transition-delay:.36s}.rv>*:nth-child(5){transition-delay:.48s}
+.big{font-size:clamp(26px,5vw,64px);font-weight:800;line-height:1.05;margin:6px 0}.big span{color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--sf),var(--bg2));border:1px solid var(--bd);border-radius:16px;padding:18px;cursor:pointer;transition:.5s var(--ease);position:relative;overflow:hidden}
+.card:hover{transform:perspective(700px) rotateX(3deg) translateY(-6px);border-color:var(--g);box-shadow:0 10px 40px rgba(0,255,127,.15)}
+.card h3{font-size:20px;margin:8px 0}.card small{color:var(--mu);font-size:12px;line-height:1.5;display:block}
+.logo{width:56px;height:56px;border:1px dashed var(--bd);border-radius:12px;display:grid;place-items:center;font-size:9px;color:var(--mu);overflow:hidden;letter-spacing:.1em}.logo img{width:100%;height:100%;object-fit:contain}
+.tag{display:inline-block;font-size:10px;letter-spacing:.15em;border:1px solid var(--bd);border-radius:99px;padding:3px 9px;color:var(--g)}
+.tag.fut{border-style:dashed;color:#9fe}
+/* timeline */
+#tl{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:18px;max-height:62vh;overflow:auto}
+#tl:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--g),var(--dg),transparent);box-shadow:0 0 12px var(--g)}
+.ti{position:relative;cursor:pointer;display:flex;gap:18px;align-items:baseline}.ti:before{content:"";position:absolute;left:-30px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g)}
+.ti.fut:before{background:transparent;border:1px dashed var(--g)}
+.yr{font-size:clamp(34px,6vw,76px);font-weight:800;color:transparent;-webkit-text-stroke:1px var(--g);min-width:2.3em}.ti:hover .yr{color:var(--g)}
+/* diagrams */
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.node{border:1px solid var(--bd);background:var(--sf);padding:12px 16px;border-radius:12px;font-size:12px;letter-spacing:.12em;animation:pulse 4s infinite}
+.node:nth-child(3){animation-delay:.6s}.node:nth-child(5){animation-delay:1.2s}.node:nth-child(7){animation-delay:1.8s}.node:nth-child(9){animation-delay:2.4s}
+.arr{color:var(--g)}@keyframes pulse{50%{border-color:var(--g);box-shadow:0 0 20px rgba(0,255,127,.3)}}
+.dash{border:1px solid var(--bd);border-radius:16px;padding:16px;background:var(--sf);max-width:620px}.dash svg{width:100%;height:120px}
+.dash path{stroke:var(--g);fill:none;stroke-width:2;stroke-dasharray:800;stroke-dashoffset:800;animation:dr 4s var(--ease) infinite alternate}@keyframes dr{to{stroke-dashoffset:0}}
+.cap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cap div{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--sf)}.cap b{color:var(--g);font-size:12px;letter-spacing:.15em}.cap p{font-size:13px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;letter-spacing:.15em;color:var(--mu)}
+.eco{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;letter-spacing:.15em}.eco span{padding:8px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--sf)}
+.cine{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%) 0 0/250% 100%,var(--sf);animation:sw 6s linear infinite;border:1px solid var(--bd);border-radius:16px;min-height:160px;display:grid;place-items:center;color:var(--mu);font-size:12px;letter-spacing:.2em;overflow:hidden}@keyframes sw{to{background-position:-250% 0}}
+.cine img,.cine video{width:100%;max-height:50vh;object-fit:cover}
+.portrait{width:clamp(130px,22vw,240px);aspect-ratio:4/5;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:var(--sf);box-shadow:0 0 60px rgba(0,255,127,.15);display:grid;place-items:center;font-size:11px;color:var(--mu)}.portrait img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.note{font-size:11px;color:var(--mu);letter-spacing:.08em}
+/* modal + editor */
+#md,#ed{position:fixed;z-index:80;background:rgba(3,6,5,.94);backdrop-filter:blur(10px);border:1px solid var(--bd);overflow:auto;display:none}
+#md{inset:4vh 4vw;border-radius:20px;padding:24px}#md.o{display:block;animation:in .6s var(--ease)}@keyframes in{from{opacity:0;transform:scale(.95)}}
+#ed{top:0;right:0;bottom:0;width:min(420px,100%);padding:70px 16px 20px;z-index:90}#ed.o{display:block}
+input,textarea,select{width:100%;background:var(--bg);color:var(--w);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit;font-size:13px;margin:3px 0 8px}
+label{font-size:10px;letter-spacing:.15em;color:var(--g);text-transform:uppercase}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{height:60px;border-radius:6px}
+body.edit [data-k]{outline:1px dashed rgba(0,255,127,.4);outline-offset:2px}
+#warn{position:fixed;bottom:50px;left:16px;z-index:95;max-width:340px;font-size:11px;color:var(--g)}
+@media(max-width:700px){section{padding:110px 5vw 80px}.ti{flex-direction:column;gap:0}header b{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body class="pres">
+<canvas id="fx"></canvas><div id="prog"></div>
+<header><b>THE BUILDER'S JOURNEY</b>
+<button id="bMode">Portfolio mode</button><button id="bAuto">Auto ▶</button><button id="bFs">Fullscreen</button><button id="bSnd">Sound off</button><button id="bEdit">Edit portfolio</button></header>
+<div id="chap"></div><div id="pn"><button id="bPrev">←</button><button id="bNext">→</button></div><div id="warn"></div>
+
+<main id="main">
+<!-- 0 INTRO -->
+<section data-t="Opening"><div class="rv"><div class="lbl" data-k="i0">Independent technology &amp; digital venture portfolio</div>
+<h1 data-k="title">THE BUILDER'S JOURNEY</h1><p class="q" data-k="sub">FROM LOCAL INITIATIVE TO GLOBAL TECHNOLOGY &amp; CAPITAL ECOSYSTEMS.</p>
+<div class="row"><div class="portrait" id="portrait">PORTRAIT</div><div><h2 data-k="name">[YOUR NAME]</h2><p data-k="role">[YOUR PROFESSIONAL TITLE] · [YOUR LOCATION]</p><p data-k="stmt">[YOUR SHORT PERSONAL STATEMENT]</p></div></div>
+<p data-k="intro">I began with curiosity, not certainty. I learned by exploring, experimenting and building. From digital commerce to blockchain research, from financial technology to artificial intelligence, every project became another step toward understanding how technology can create opportunities. I am still building. I am still learning. And the ambition has always been larger than the first project.</p></div></section>
+<!-- 1 PHILOSOPHY -->
+<section data-t="Origin"><div class="rv"><div class="lbl">Chapter 01</div><h2 data-k="c1t">NOT WAITING FOR PERMISSION TO BUILD.</h2>
+<p data-k="c1p">I do not see technology merely as a collection of languages or devices. I see it as an arena where ordinary people can learn, create and experiment. I did not want to remain only a consumer of technology; I wanted to understand how things work. Much of my learning happened through independent exploration, online resources and practical projects. I made mistakes. Some ideas remained prototypes. Every experiment helped me understand something new.</p>
+<div class="big">FROM <span>CONSUMER</span> TO BUILDER.<br>FROM <span>IDEAS</span> TO EXPERIMENTS.<br>FROM LOCAL INITIATIVE TO <span>GLOBAL AMBITION.</span></div></div></section>
+<!-- 2 TIMELINE -->
+<section data-t="Timeline"><div class="rv"><div class="lbl">Chapter 02 · 2019 — future</div><h2>THE JOURNEY TIMELINE</h2><div id="tl"></div><div class="note">Tap an entry for details. Dashed marker = future vision, not an established entity.</div></div></section>
+<!-- 3 VENTURES -->
+<section data-t="Ventures"><div class="rv"><div class="lbl">Chapter 03</div><h2>DIGITAL VENTURES</h2><div class="grid" id="cards"></div></div></section>
+<!-- 4 CAPABILITIES -->
+<section data-t="Capabilities"><div class="rv"><div class="lbl">Chapter 04</div><h2 data-k="c4t">LEARNING BY BUILDING.</h2>
+<div class="steps">CONCEPT → LEARNING → EXPERIMENTATION → PROTOTYPE → APPLICATION</div><div class="cap" id="cap"></div></div></section>
+<!-- 5 FINTECH -->
+<section data-t="Systems"><div class="rv"><div class="lbl">Chapter 05 · Conceptual simulation</div><h2>FINANCIAL SYSTEMS &amp; INFRASTRUCTURE</h2>
+<div class="flow"><span class="node">USER</span><span class="arr">→</span><span class="node">PAYMENT INTERFACE</span><span class="arr">→</span><span class="node">PROCESSING</span><span class="arr">→</span><span class="node">VALIDATION</span><span class="arr">→</span><span class="node">RESULT</span></div>
+<div class="dash"><div class="lbl">Demo dashboard · DEMO DATA</div><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 100 L40 80 L80 90 L120 50 L160 60 L200 30 L240 55 L280 25 L320 40 L360 15 L400 30"/></svg></div>
+<p class="note">Portfolio visualization only. No live or real market/transaction data. NUBIAPAY is a development exploration, not a licensed payment provider.</p></div></section>
+<!-- 6 CINEMATIC -->
+<section data-t="Cinematography"><div class="rv"><div class="lbl">Chapter 06 · SUKASUKA SHOOT</div><h2>BEYOND TECHNOLOGY.</h2>
+<p class="q" data-k="c6p">Technology teaches me how systems work. Cinematography teaches me how details create emotion. Through automotive video production, I explore another form of storytelling — using light, movement, composition and timing to transform ordinary details into visual experiences.</p>
+<div class="cine" id="gal">Upload photos/video in Edit → SUKASUKA SHOOT</div></div></section>
+<!-- 7 PRINCIPLES -->
+<section data-t="Philosophy"><div class="rv"><div class="lbl">Chapter 07</div><h2>HOW I APPROACH THE UNKNOWN.</h2><div class="cap" id="pr"></div>
+<div class="big" data-k="c7q">THE LIMITS OF MY CURRENT CAPABILITIES ARE NOT THE LIMITS OF WHAT I CAN <span>LEARN.</span></div></div></section>
+<!-- 8 ECOSYSTEM -->
+<section data-t="Vision"><div class="rv"><div class="lbl">Chapter 08 · Future vision</div><h2 data-k="c8t">FROM BUILDING PRODUCTS TO BUILDING AN ECOSYSTEM.</h2>
+<div class="eco"><span>CAPITAL</span>↓<span>RESEARCH</span>↓<span>TALENT</span>↓<span>TECHNOLOGY</span>↓<span>PRODUCTS</span>↓<span>BUSINESSES</span>↓<span>GLOBAL OPPORTUNITIES</span></div>
+<p data-k="c8p">I want to understand how products, technology, people and capital can connect to create something larger. My long-term vision is an ecosystem that gives ambitious Indonesian builders greater opportunities to participate in the global economy. I see this as a long-term undertaking.</p>
+<p class="note">ATOMIC ZETA / HOLEZ CAPITAL is a long-term strategic vision — not an existing fund, not an investment solicitation. It would require legal structuring, governance, investor protection, due diligence and regulatory compliance before execution.</p></div></section>
+<!-- 9 CLOSING -->
+<section data-t="Closing"><div class="rv"><div class="lbl">Final chapter</div><h1 data-k="c9t">THE JOURNEY IS STILL IN PROGRESS.</h1>
+<div class="big" data-k="c9s">BUILT THROUGH CURIOSITY.<br>TESTED THROUGH EXECUTION.<br><span>DRIVEN BY GLOBAL AMBITION.</span></div>
+<p class="q" data-k="c9p">Coming from Indonesia is where my journey begins, not where my ambitions end. I am still learning. I am still experimenting. I am still building. The next chapter is unwritten.</p>
+<p data-k="ct">[EMAIL] · [PORTFOLIO WEBSITE] · [LINKEDIN] · [OTHER LINKS]</p><div><button id="bReplay">Replay</button></div></div></section>
+</main>
+
+<div id="md"></div>
+<div id="ed"></div>
+<input type="file" id="fi" hidden>
+
+<script id="seed" type="application/json">null</script>
+<script>
+/* ===== DEFAULT DATA (no invented metrics; all editable) ===== */
+const DEF={text:{},portrait:null,pos:"50% 50%",projects:[
+["ZESTORE","2019","DIGITAL COMMERCE","HISTORICAL PROJECT","Early exploration of digital entrepreneurship through a game top-up business.","Understand digital products, online transactions and customers.","Operated and experimented with a game top-up storefront.","Web storefront, product catalogues"],
+["ZEETRADING.id","2021","FINANCIAL COMMUNITY","HISTORICAL PROJECT","Exploration of financial communities, market knowledge and financial discussion.","Study how information relates to opportunity and decisions.","Community and content exploration.","Community platforms, market information"],
+["ZEEVESTING","2022","WEB3 & BLOCKCHAIN RESEARCH","RESEARCH","Exploration of blockchain, Bitcoin concepts, cryptography, decentralized networks and Web3.","Understand how decentralized systems work.","Independent research.","Bitcoin whitepaper, SHA-256, Layer 2 concepts"],
+["BisaJasa.id","2023","WEB DEVELOPMENT & UMKM DIGITALIZATION","HISTORICAL PROJECT","Developing websites for small and medium businesses and digitizing sales activity.","Explore how simple digital infrastructure helps traditional businesses.","Website development.","HTML, CSS, JavaScript"],
+["NUBIASTORE.web.id","2024","DIGITAL COMMERCE & WEB3 EXPERIMENTATION","EXPLORATION","Continuation of digital commerce: online game top-up, web development, Web3 experiments.","Evolve commerce interfaces and test Web3 integration.","Design and development.","Web, Firebase, Web3 concepts"],
+["NUBIAPAY","2025","FINANCIAL TECHNOLOGY & PAYMENT INFRASTRUCTURE","DEVELOPMENT","Independent exploration of a self-developed payment gateway: flows, wallets, balances, integration. Not a licensed or operational payment provider.","Learn payment architecture by building.","Concept and development.","Firebase Auth, Firestore, transaction logic"],
+["LIONOR AI","2026","LLMs & AGENTIC AI","PROTOTYPE","Exploration of LLMs, reasoning workflows, AI agents and intelligent automation.","Build AI-powered tools.","Exploration and development.","LLMs, agent workflows"],
+["SUKASUKA SHOOT","2026","CREATIVE PRODUCTION & AUTOMOTIVE CINEMATOGRAPHY","CREATIVE PRACTICE","Videography and cinematic automotive production: detail shots, camera movement, lighting, editing.","Tell stories through light and motion.","Shooting and editing.","Camera, lighting, editing"],
+["ATOMIC ZETA / HOLEZ CAPITAL","FUTURE","PRIVATE CAPITAL & ECOSYSTEM VISION","FUTURE VISION","Long-term ambition: a responsible private-capital ecosystem connecting investors and ambitious Indonesian builders. A vision, not an established fund.","Support builders to compete internationally.","Vision and strategy.","Research, governance, compliance (future)"]
+].map(a=>({name:a[0],year:a[1],cat:a[2],status:a[3],intro:a[4],obj:a[5],contrib:a[6],tools:a[7],link:"",logo:null,imgs:[],video:""}))};
+const CAPS=[["WEB","HTML, CSS, JavaScript, responsive UI","Applied in projects"],["BACKEND","Firebase Auth, Firestore, balance logic","Independently explored"],["FINTECH","Wallets, payment flows, order books","Independently explored"],["WEB3","Bitcoin, SHA-256, Layer 2","Foundational"],["AI","LLMs, agents, automation","Ongoing development"],["CREATIVE","UMKM sites, videography, editing, detailing","Practiced"]];
+const PRI=[["01 CURIOSITY","Understand how systems work, not just consume results."],["02 SELF-DIRECTED LEARNING","Documentation, experiments, practice."],["03 EXPERIMENTATION","Ideas gain value when tested."],["04 PERSISTENCE","Direction can change; learning isn't wasted."],["05 TECHNICAL INDEPENDENCE","Understand the tools behind products."],["06 ECONOMIC PARTICIPATION","How value and capital move."],["07 GLOBAL AMBITION","Local origins don't limit participation."]];
+let S=JSON.parse(JSON.stringify(DEF)),edit=false,idx=0,auto=null,snd=false,store=true;
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ===== STORAGE ===== */
+function save(){try{localStorage.setItem("bj",JSON.stringify(S))}catch(e){store=false;$("#warn").textContent="Storage unavailable here — changes live for this session. Use Export JSON / Download HTML to keep them."}}
+function load(){const sd=JSON.parse($("#seed").textContent);if(sd)S=sd;try{const l=localStorage.getItem("bj");if(l)S=JSON.parse(l)}catch(e){store=false}}
+/* ===== RENDER ===== */
+function render(){
+ $$("[data-k]").forEach(e=>{if(S.text[e.dataset.k]!=null)e.innerHTML=S.text[e.dataset.k]});
+ const p=$("#portrait");p.innerHTML=S.portrait?`<img src="${S.portrait}" style="object-position:${S.pos}" alt="Portrait">`:"PORTRAIT";
+ $("#tl").innerHTML=S.projects.map((x,i)=>`<div class="ti ${x.year=="FUTURE"?"fut":""}" data-i="${i}"><div class="yr">${esc(x.year)}</div><div><b>${esc(x.name)}</b><br><span class="tag ${x.year=="FUTURE"?"fut":""}">${esc(x.status)}</span><small style="display:block;color:#87968D;margin-top:4px">${esc(x.cat)}</small></div></div>`).join("");
+ $("#cards").innerHTML=S.projects.map((x,i)=>`<div class="card" data-i="${i}"><div class="logo">${x.logo?`<img src="${x.logo}" alt="">`:"LOGO"}</div><h3>${esc(x.name)}</h3><span class="tag">${esc(x.status)}</span><small>${esc(x.year)} · ${esc(x.cat)}</small><small>${esc(x.intro)}</small></div>`).join("");
+ $("#cap").innerHTML=CAPS.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p><span class="tag">${c[2]}</span></div>`).join("");
+ $("#pr").innerHTML=PRI.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p></div>`).join("");
+ const sk=S.projects.find(x=>x.name=="SUKASUKA SHOOT");
+ if(sk&&(sk.imgs.length||sk.video))$("#gal").innerHTML=(sk.video?(/^data:|\.mp4|\.webm/.test(sk.video)?`<video src="${sk.video}" controls playsinline></video>`:`<a style="color:#00FF7F" href="${esc(sk.video)}" target="_blank" rel="noopener">Open video</a>`):"")+sk.imgs.map(s=>`<img src="${s}" alt="">`).join("");
+ $$("[data-k]").forEach(e=>e.contentEditable=edit);
+}
+/* ===== MODAL (project profile / editor) ===== */
+function openP(i){const x=S.projects[i],m=$("#md");
+ m.innerHTML=`<button onclick="closeAll()" style="float:right">Close ✕</button><div class="logo" style="width:90px;height:90px">${x.logo?`<img src="${x.logo}">`:"LOGO"}</div><div class="lbl">${esc(x.year)} · ${esc(x.cat)}</div><h2>${esc(x.name)}</h2><span class="tag">${esc(x.status)}</span>
+ <p class="q">${esc(x.intro)}</p><p><b>Objective:</b> ${esc(x.obj)}</p><p><b>Personal contribution:</b> ${esc(x.contrib)}</p><p><b>Tools explored:</b> ${esc(x.tools)}</p>
+ ${x.link?`<p><a style="color:#00FF7F" href="${esc(x.link)}" target="_blank" rel="noopener">External link</a></p>`:""}
+ ${x.video?(/^data:|\.mp4|\.webm/.test(x.video)?`<video src="${x.video}" controls playsinline style="max-width:100%"></video>`:`<p><a style="color:#00FF7F" href="${esc(x.video)}" target="_blank" rel="noopener">Video</a></p>`):""}
+ <div class="thumbs">${x.imgs.map(s=>`<img src="${s}">`).join("")}</div>
+ <p class="note">Status shown as supplied; nothing implies operational success.${edit?"":" Enable Edit portfolio to change."}</p>`;
+ m.classList.add("o");beep(520)}
+function closeAll(){$("#md").classList.remove("o");$("#ed").classList.remove("o")}
+/* ===== EDITOR PANEL ===== */
+const F=[["name","Name"],["year","Year"],["cat","Category"],["status","Status"],["intro","Introduction"],["obj","Objective"],["contrib","Contribution"],["tools","Tools"],["link","External link"],["video","Video URL"]];
+const ST=["HISTORICAL PROJECT","EXPLORATION","RESEARCH","PROTOTYPE","DEVELOPMENT","CREATIVE PRACTICE","FUTURE VISION"];
+function pick(cb,multi){const f=$("#fi");f.multiple=!!multi;f.onchange=async()=>{for(const file of f.files){if(file.size>6e6&&!confirm(file.name+" is large; embedding will bloat the HTML. Prefer an external video link. Continue?"))continue;cb(await new Promise(r=>{const fr=new FileReader;fr.onload=()=>r(fr.result);fr.readAsDataURL(file)}))}f.value="";save();render();panel()};f.click()}
+function panel(){const e=$("#ed");
+ e.innerHTML=`<h3 class="lbl" style="margin-bottom:10px">EDIT MODE — click any text to edit</h3>
+ <label>Portrait (JPG/PNG/WebP)</label><div class="thumbs">${S.portrait?`<img src="${S.portrait}">`:""}</div>
+ <button onclick="pick(d=>S.portrait=d)">Upload</button> <button onclick="S.portrait=null;save();render();panel()">Remove</button>
+ <label>Focus position (object-position)</label><input value="${S.pos}" onchange="S.pos=this.value;save();render()">
+ <hr style="border-color:#00FF7F22;margin:12px 0"><label>Projects</label>
+ ${S.projects.map((x,i)=>`<details><summary style="cursor:pointer;padding:6px 0">${esc(x.name)}</summary>
+ ${F.map(f=>f[0]=="status"?`<label>${f[1]}</label><select onchange="S.projects[${i}].status=this.value;save();render()">${ST.map(s=>`<option ${s==x.status?"selected":""}>${s}</option>`).join("")}</select>`:`<label>${f[1]}</label><input value="${esc(x[f[0]])}" onchange="S.projects[${i}].${f[0]}=this.value;save();render()">`).join("")}
+ <div class="thumbs">${x.logo?`<img src="${x.logo}">`:""}${x.imgs.map((s,j)=>`<span><img src="${s}"><br><button onclick="S.projects[${i}].imgs.splice(${j},1);save();render();panel()">✕</button><button onclick="mv(${i},${j})">↑</button></span>`).join("")}</div>
+ <button onclick="pick(d=>S.projects[${i}].logo=d)">Logo</button> <button onclick="pick(d=>S.projects[${i}].imgs.push(d),1)">+ Images</button> <button onclick="pick(d=>S.projects[${i}].video=d)">Video file</button><br><br>
+ <button onclick="mp(${i},-1)">↑ Move</button> <button onclick="mp(${i},1)">↓ Move</button> <button onclick="if(confirm('Delete project?')){S.projects.splice(${i},1);save();render();panel()}">Delete</button></details>`).join("")}
+ <button onclick="S.projects.push({name:'NEW PROJECT',year:'2026',cat:'CATEGORY',status:'EXPLORATION',intro:'',obj:'',contrib:'',tools:'',link:'',logo:null,imgs:[],video:''});save();render();panel()">+ Add project</button>
+ <hr style="border-color:#00FF7F22;margin:12px 0"><label>Data</label>
+ <button onclick="dl(JSON.stringify(S),'portfolio-backup.json','application/json')">Export JSON</button> <button onclick="imp()">Import JSON</button> <button onclick="exp()">Download HTML</button> <button onclick="if(confirm('Reset to template?')){S=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem('bj')}catch(e){}location.reload()}">Reset</button>
+ <p class="note">${store?"Saved in this browser (localStorage).":"Browser storage unavailable — export to keep work."} Logos are your own uploads; none are generated.</p>`}
+function mp(i,d){const j=i+d;if(j<0||j>=S.projects.length)return;[S.projects[i],S.projects[j]]=[S.projects[j],S.projects[i]];save();render();panel()}
+function mv(i,j){if(j>0){const a=S.projects[i].imgs;[a[j],a[j-1]]=[a[j-1],a[j]];save();render();panel()}}
+function dl(t,n,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+function imp(){const f=$("#fi");f.multiple=false;f.onchange=()=>{const r=new FileReader;r.onload=()=>{try{S=JSON.parse(r.result);save();render();panel()}catch(e){alert("Invalid JSON")}};r.readAsText(f.files[0]);f.value=""};f.click()}
+function exp(){$("#seed").textContent=JSON.stringify(S).replace(/</g,"\\u003c");const c=document.documentElement.cloneNode(true);$$("[data-k]",c).forEach(e=>e.removeAttribute("contenteditable"));
+ dl("<!DOCTYPE html>\n"+c.outerHTML,"builders-journey.html","text/html")}
+/* ===== NAVIGATION ===== */
+const secs=$$("section");
+function go(n){idx=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,i)=>s.classList.toggle("on",i==idx));
+ $("#prog").style.width=(idx+1)/secs.length*100+"%";$("#chap").textContent=String(idx).padStart(2,"0")+" / "+(secs.length-1)+" — "+secs[idx].dataset.t.toUpperCase();beep(300+idx*30);if(secs[idx].scrollTo)secs[idx].scrollTo(0,0)}
+function mode(p){document.body.classList.toggle("pres",p);$("#bMode").textContent=p?"Portfolio mode":"Presentation mode";$("#chap").style.display=p?"":"none";
+ if(p)go(idx);else{$("#prog").style.width="0";secs.forEach(s=>s.classList.remove("on"))}}
+$("#bMode").onclick=()=>mode(!document.body.classList.contains("pres"));
+$("#bNext").onclick=()=>go(idx+1);$("#bPrev").onclick=()=>go(idx-1);
+$("#bFs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+$("#bAuto").onclick=()=>{if(auto){clearInterval(auto);auto=null;$("#bAuto").textContent="Auto ▶"}else{mode(true);$("#bAuto").textContent="Pause ❚❚";auto=setInterval(()=>idx>=secs.length-1?$("#bAuto").click():go(idx+1),9000)}};
+$("#bReplay").onclick=()=>{mode(true);go(0)};
+$("#bEdit").onclick=()=>{edit=!edit;document.body.classList.toggle("edit",edit);$("#bEdit").textContent=edit?"Preview mode":"Edit portfolio";$("#ed").classList.toggle("o",edit);if(edit)panel();render()};
+$("#bSnd").onclick=()=>{snd=!snd;$("#bSnd").textContent="Sound "+(snd?"on":"off")};
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S.text[k]=e.target.innerHTML;save()}});
+document.addEventListener("click",e=>{const c=e.target.closest(".card,.ti");if(c&&!e.target.closest("button"))openP(+c.dataset.i)});
+addEventListener("keydown",e=>{if(e.key=="Escape")return closeAll();if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable||!document.body.classList.contains("pres"))return;
+ if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();go(idx+1)}if(e.key=="ArrowLeft")go(idx-1)});
+let tx=0;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener("touchend",e=>{if(!document.body.classList.contains("pres")||edit)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(idx+(d<0?1:-1))},{passive:true});
+/* scroll-mode reveal */
+const io=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle("vis",x.isIntersecting)),{threshold:.15});secs.forEach(s=>io.observe(s));
+/* ===== SOUND (WebAudio, optional, no external audio) ===== */
+let ac;function beep(f){if(!snd)return;try{ac=ac||new AudioContext;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.03;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.25)}catch(e){}}
+/* ===== PARTICLE NETWORK (pauses when tab hidden) ===== */
+(function(){const c=$("#fx"),x=c.getContext("2d"),m=innerWidth<700,N=m?36:85,P=[];let W,H,raf;
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener("resize",rs);
+ for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function f(){x.clearRect(0,0,W,H);for(const p of P){if(!still){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle="rgba(0,255,127,.7)";x.fillRect(p.x,p.y,1.6,1.6)}
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<130){x.strokeStyle=`rgba(0,255,127,${.14*(1-d/130)})`;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+  raf=requestAnimationFrame(f)}
+ f();document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)f()})})();
+/* ===== INIT ===== */
+load();render();go(0);
+</script></body></html>
