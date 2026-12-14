@@ -38,9 +38,9 @@ button { cursor:pointer; }
 /* HEADER */
 
 .topbar {
-  height:74px;
-  padding:0 6%;
-  background:rgba(255,255,255,.9);
+  min-height:74px;
+  padding:10px 6%;
+  background:rgba(255,255,255,.92);
   border-bottom:1px solid var(--line);
   display:flex;
   justify-content:space-between;
@@ -70,8 +70,40 @@ button { cursor:pointer; }
   font-size:16px;
 }
 
-.brand-name { font-size:14px;font-weight:700; }
-.brand-sub { color:var(--muted);font-size:10px;margin-top:4px; }
+.brand-name {
+  font-size:14px;
+  font-weight:700;
+}
+
+.brand-sub {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.language-btn {
+  height:38px;
+  min-width:49px;
+  padding:0 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:white;
+  color:#414650;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.language-btn:active {
+  background:#f0f2f5;
+  transform:scale(.97);
+}
 
 .live-label {
   font-size:10px;
@@ -104,7 +136,9 @@ button { cursor:pointer; }
   margin-bottom:12px;
 }
 
-.welcome { margin-bottom:28px; }
+.welcome {
+  margin-bottom:28px;
+}
 
 .welcome h1 {
   margin:0;
@@ -123,17 +157,18 @@ button { cursor:pointer; }
 
 .stats {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
   margin-bottom:35px;
 }
 
 .stat {
   background:white;
   border:1px solid var(--line);
-  padding:20px;
+  padding:19px;
   border-radius:19px;
   box-shadow:var(--shadow);
+  min-width:0;
 }
 
 .stat-label {
@@ -143,15 +178,17 @@ button { cursor:pointer; }
 }
 
 .stat-value {
-  font-size:29px;
+  font-size:27px;
   font-weight:700;
   letter-spacing:-1.2px;
+  overflow-wrap:anywhere;
 }
 
 .stat-caption {
   color:#a3a8b0;
   font-size:9px;
-  margin-top:6px;
+  margin-top:7px;
+  line-height:1.5;
 }
 
 /* CONTENT */
@@ -187,7 +224,9 @@ button { cursor:pointer; }
   box-shadow:var(--shadow);
 }
 
-.field { margin-bottom:17px; }
+.field {
+  margin-bottom:17px;
+}
 
 .field label {
   display:block;
@@ -197,7 +236,8 @@ button { cursor:pointer; }
   margin-bottom:9px;
 }
 
-.field input,.field select {
+.field input,
+.field select {
   appearance:none;
   -webkit-appearance:none;
   height:48px;
@@ -212,15 +252,20 @@ button { cursor:pointer; }
   transition:.2s;
 }
 
-.field input:focus,.field select:focus {
+.field input:focus,
+.field select:focus {
   background:white;
   border-color:#b3c1fa;
   box-shadow:0 0 0 3px rgba(65,105,245,.07);
 }
 
-.field input::placeholder { color:#b1b6be; }
+.field input::placeholder {
+  color:#b1b6be;
+}
 
-.select-wrap { position:relative; }
+.select-wrap {
+  position:relative;
+}
 
 .select-wrap::after {
   content:"⌄";
@@ -232,40 +277,60 @@ button { cursor:pointer; }
   color:#858b96;
 }
 
-/* PHOTO */
+/* PHOTO PICKER */
 
-.upload-box {
-  display:block;
-  text-align:center;
+.photo-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.photo-option {
+  border:1px solid var(--line);
   background:#fafbfc;
-  border:1.5px dashed #d7dbe2;
-  border-radius:16px;
-  padding:23px 12px;
-  cursor:pointer;
+  border-radius:15px;
+  min-height:98px;
+  padding:15px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#434954;
   transition:.2s;
 }
 
-.upload-box:active { background:#f2f4f8; }
-
-.upload-icon {
-  height:43px;
-  width:43px;
-  margin:0 auto 12px;
-  display:grid;
-  place-items:center;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  font-size:20px;
+.photo-option:active {
+  transform:scale(.98);
+  background:#f0f2f5;
 }
 
-.upload-title { font-size:12px;font-weight:600; }
+.photo-option-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:white;
+  border:1px solid var(--line);
+  font-size:18px;
+}
 
-.upload-sub {
+.photo-option strong {
+  font-size:10px;
+  font-weight:600;
+}
+
+.photo-option small {
+  font-size:8px;
+  color:var(--muted);
+}
+
+.upload-caption {
   color:var(--muted);
   font-size:9px;
-  margin-top:7px;
-  line-height:1.5;
+  line-height:1.6;
+  margin-top:10px;
 }
 
 .photo-preview {
@@ -283,6 +348,21 @@ button { cursor:pointer; }
   object-fit:cover;
 }
 
+.preview-info {
+  position:absolute;
+  left:10px;
+  bottom:10px;
+  max-width:75%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  background:rgba(0,0,0,.7);
+  color:white;
+  border-radius:8px;
+  padding:7px 10px;
+  font-size:9px;
+}
+
 .remove-photo {
   position:absolute;
   top:10px;
@@ -295,7 +375,45 @@ button { cursor:pointer; }
   font-size:10px;
 }
 
-/* BUTTON */
+/* EARNING PREVIEW */
+
+.earning-preview {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#f7f8fa;
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:14px;
+  margin:5px 0 18px;
+}
+
+.earning-info {
+  min-width:0;
+}
+
+.earning-title {
+  font-size:10px;
+  color:#777f89;
+  font-weight:600;
+}
+
+.earning-description {
+  font-size:9px;
+  color:#a0a5ad;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.earning-value {
+  font-size:17px;
+  font-weight:800;
+  white-space:nowrap;
+  letter-spacing:-.5px;
+}
+
+/* SAVE BUTTON */
 
 .save-btn {
   height:51px;
@@ -310,7 +428,9 @@ button { cursor:pointer; }
   transition:.2s;
 }
 
-.save-btn:active { transform:scale(.99); }
+.save-btn:active {
+  transform:scale(.99);
+}
 
 .save-btn:disabled {
   opacity:.55;
@@ -319,7 +439,9 @@ button { cursor:pointer; }
 
 /* PROGRESS */
 
-.progress-box { margin-top:16px; }
+.progress-box {
+  margin-top:16px;
+}
 
 .progress-info {
   display:flex;
@@ -353,12 +475,21 @@ button { cursor:pointer; }
   overflow-wrap:anywhere;
 }
 
-.form-message.error { background:#fff1f0;color:#b33a32; }
-.form-message.success { background:#eff9f3;color:#26794f; }
+.form-message.error {
+  background:#fff1f0;
+  color:#b33a32;
+}
+
+.form-message.success {
+  background:#eff9f3;
+  color:#26794f;
+}
 
 /* RECORDS */
 
-.records-section { min-width:0; }
+.records-section {
+  min-width:0;
+}
 
 .records-header {
   display:flex;
@@ -380,7 +511,9 @@ button { cursor:pointer; }
   font-size:11px;
 }
 
-.search:focus { border-color:#b5c2fa; }
+.search:focus {
+  border-color:#b5c2fa;
+}
 
 .records {
   display:grid;
@@ -400,7 +533,9 @@ button { cursor:pointer; }
   transition:.2s;
 }
 
-.vehicle:active { transform:scale(.99); }
+.vehicle:active {
+  transform:scale(.99);
+}
 
 .vehicle-image {
   height:185px;
@@ -423,7 +558,9 @@ button { cursor:pointer; }
   font-size:11px;
 }
 
-.vehicle-body { padding:17px; }
+.vehicle-body {
+  padding:17px;
+}
 
 .vehicle-heading {
   display:flex;
@@ -474,7 +611,9 @@ button { cursor:pointer; }
   font-size:10px;
 }
 
-.detail span { color:#9298a1; }
+.detail span {
+  color:#9298a1;
+}
 
 .detail strong {
   color:#343941;
@@ -483,10 +622,32 @@ button { cursor:pointer; }
   overflow-wrap:anywhere;
 }
 
+.vehicle-earning {
+  background:#f7f8fa;
+  border-radius:11px;
+  padding:11px;
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.vehicle-earning span {
+  color:#818792;
+  font-size:9px;
+}
+
+.vehicle-earning strong {
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
 .vehicle-footer {
   border-top:1px solid #f0f1f3;
   padding-top:12px;
-  margin-top:15px;
+  margin-top:14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -585,34 +746,79 @@ button { cursor:pointer; }
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-  .content { grid-template-columns:1fr; }
-  .records { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .content {
+    grid-template-columns:1fr;
+  }
+
+  .records {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
 
 @media(max-width:560px) {
-  .topbar { height:72px;padding:0 5%; }
-  .main { width:90%;padding-top:30px; }
-  .stats { gap:9px; }
+  .topbar {
+    min-height:72px;
+    padding:9px 5%;
+  }
+
+  .main {
+    width:90%;
+    padding-top:30px;
+  }
+
+  .header-actions {
+    gap:9px;
+  }
+
+  .live-label {
+    display:none;
+  }
 
   .stat {
-    padding:14px 11px;
+    padding:15px 12px;
     border-radius:15px;
   }
 
-  .stat-label { font-size:9px;line-height:1.5; }
-  .stat-value { font-size:23px; }
-  .stat-caption { font-size:8px; }
+  .stat-label {
+    font-size:9px;
+    line-height:1.5;
+  }
 
-  .form-card { padding:19px; }
+  .stat-value {
+    font-size:24px;
+  }
+
+  .stat-caption {
+    font-size:8px;
+  }
+
+  .form-card {
+    padding:19px;
+  }
 
   .records-header {
     flex-direction:column;
     align-items:stretch;
   }
 
-  .search { max-width:100%;width:100%; }
-  .records { grid-template-columns:1fr; }
-  .vehicle-image { height:220px; }
+  .search {
+    max-width:100%;
+    width:100%;
+  }
+
+  .records {
+    grid-template-columns:1fr;
+  }
+
+  .vehicle-image {
+    height:220px;
+  }
 }
 </style>
 </head>
@@ -626,13 +832,25 @@ button { cursor:pointer; }
 
     <div>
       <div class="brand-name">Car Record</div>
-      <div class="brand-sub">Vehicle Service Management</div>
+      <div class="brand-sub" id="brandSub"></div>
     </div>
   </div>
 
-  <div class="live-label">
-    <span class="live-dot"></span>
-    Online Database
+  <div class="header-actions">
+
+    <div class="live-label">
+      <span class="live-dot"></span>
+      <span id="onlineLabel"></span>
+    </div>
+
+    <button
+      type="button"
+      class="language-btn"
+      id="languageToggle"
+    >
+      EN
+    </button>
+
   </div>
 
 </header>
@@ -641,35 +859,42 @@ button { cursor:pointer; }
 <main class="main">
 
   <section class="welcome">
-    <div class="eyebrow">VEHICLE MANAGEMENT / WORKSPACE</div>
-    <h1>Vehicle Records.</h1>
-    <p>
-      Dokumentasikan setiap kendaraan yang kamu kerjakan.
-      Semua data disimpan secara online.
-    </p>
+
+    <div class="eyebrow" id="eyebrow"></div>
+
+    <h1 id="pageHeading"></h1>
+
+    <p id="pageIntro"></p>
+
   </section>
 
 
-  <!-- STATISTICS -->
+  <!-- DASHBOARD STATISTICS -->
 
   <section class="stats">
 
     <div class="stat">
-      <div class="stat-label">Total Kendaraan</div>
+      <div class="stat-label" id="statTotalLabel"></div>
       <div class="stat-value" id="totalCount">0</div>
-      <div class="stat-caption">Seluruh data tercatat</div>
+      <div class="stat-caption" id="statTotalCaption"></div>
     </div>
 
     <div class="stat">
-      <div class="stat-label">Pekerjaan Hari Ini</div>
+      <div class="stat-label" id="statTodayLabel"></div>
       <div class="stat-value" id="todayCount">0</div>
-      <div class="stat-caption">Waktu Jakarta</div>
+      <div class="stat-caption" id="statTodayCaption"></div>
     </div>
 
     <div class="stat">
-      <div class="stat-label">Premium Carwash</div>
-      <div class="stat-value" id="premiumCount">0</div>
-      <div class="stat-caption">Total layanan premium</div>
+      <div class="stat-label" id="statIncomeLabel"></div>
+      <div class="stat-value" id="incomeCount">Rp0</div>
+      <div class="stat-caption" id="statIncomeCaption"></div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label" id="statIncomeTodayLabel"></div>
+      <div class="stat-value" id="incomeTodayCount">Rp0</div>
+      <div class="stat-caption" id="statIncomeTodayCaption"></div>
     </div>
 
   </section>
@@ -681,105 +906,203 @@ button { cursor:pointer; }
 
     <div class="form-section">
 
-      <h2 class="section-title">Tambah Kendaraan</h2>
+      <h2 class="section-title" id="formTitle"></h2>
 
-      <p class="section-desc">
-        Masukkan informasi kendaraan dan dokumentasikan fotonya.
-      </p>
+      <p class="section-desc" id="formDescription"></p>
+
 
       <form id="recordForm" class="form-card">
 
         <div class="field">
-          <label for="plate">Nomor Plat Kendaraan</label>
+
+          <label for="plate" id="plateLabel"></label>
+
           <input
             id="plate"
             type="text"
-            placeholder="Contoh: B 1234 ABC"
+            placeholder="B 1234 ABC"
             autocomplete="off"
             maxlength="20"
             required
           >
+
         </div>
 
+
         <div class="field">
-          <label for="brand">Merek / Model Mobil</label>
+
+          <label for="brand" id="brandLabel"></label>
+
           <input
             id="brand"
             type="text"
-            placeholder="Contoh: Toyota Alphard"
+            placeholder="Toyota Alphard"
             maxlength="80"
             required
           >
+
         </div>
 
+
         <div class="field">
-          <label for="color">Warna Kendaraan</label>
+
+          <label for="color" id="colorLabel"></label>
+
           <input
             id="color"
             type="text"
-            placeholder="Contoh: Black / White / Silver"
+            placeholder="Black / White / Silver"
             maxlength="50"
             required
           >
+
         </div>
 
+
         <div class="field">
-          <label for="service">Jenis Pengerjaan</label>
+
+          <label for="service" id="serviceLabel"></label>
+
           <div class="select-wrap">
+
             <select id="service" required>
-              <option value="">Pilih jenis pengerjaan</option>
-              <option value="Premium Carwash">Premium Carwash</option>
-              <option value="Reguler Carwash">Reguler Carwash</option>
+
+              <option value="" id="serviceDefaultOption"></option>
+
+              <option value="Premium Carwash" id="premiumOption">
+                Premium Carwash
+              </option>
+
+              <option value="Reguler Carwash" id="regularOption">
+                Reguler Carwash
+              </option>
+
             </select>
+
           </div>
+
         </div>
 
+
         <div class="field">
-          <label for="worker">Dikerjakan Oleh</label>
+
+          <label for="worker" id="workerLabel"></label>
+
           <div class="select-wrap">
+
             <select id="worker" required>
-              <option value="">Pilih pengerjaan</option>
+
+              <option value="" id="workerDefaultOption"></option>
+
               <option value="Jaka">Jaka</option>
-              <option value="Berdua">Berdua</option>
+
+              <option value="Berdua" id="togetherOption">
+                Berdua
+              </option>
+
             </select>
+
           </div>
+
         </div>
+
+
+        <!-- CAMERA AND GALLERY -->
 
         <div class="field">
 
-          <label>Foto Kendaraan</label>
+          <label id="photoLabel"></label>
 
-          <label for="photoInput" class="upload-box">
-            <div class="upload-icon">↥</div>
+          <div class="photo-options">
 
-            <div class="upload-title">
-              Pilih Foto Kendaraan
-            </div>
+            <button
+              type="button"
+              class="photo-option"
+              id="cameraButton"
+            >
 
-            <div class="upload-sub">
-              Ambil dari kamera atau galeri HP<br>
-              JPG, PNG, WEBP · Maksimal 10 MB
-            </div>
-          </label>
+              <span class="photo-option-icon">◉</span>
 
+              <strong id="cameraTitle"></strong>
+
+              <small id="cameraSubtitle"></small>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="photo-option"
+              id="galleryButton"
+            >
+
+              <span class="photo-option-icon">▧</span>
+
+              <strong id="galleryTitle"></strong>
+
+              <small id="gallerySubtitle"></small>
+
+            </button>
+
+          </div>
+
+
+          <!-- Rear camera -->
           <input
-            id="photoInput"
+            id="cameraInput"
             type="file"
             accept="image/*"
             capture="environment"
             style="display:none"
           >
 
+
+          <!-- Photo library -->
+          <input
+            id="galleryInput"
+            type="file"
+            accept="image/*"
+            style="display:none"
+          >
+
+
+          <div class="upload-caption" id="photoCaption"></div>
+
+
           <div id="photoPreview" class="photo-preview hidden">
-            <img id="previewImage" alt="Foto kendaraan">
+
+            <img id="previewImage" alt="Vehicle preview">
+
+            <div class="preview-info" id="previewFileName"></div>
 
             <button
               type="button"
               class="remove-photo"
               id="removePhoto"
-            >
-              Hapus Foto
-            </button>
+            ></button>
+
+          </div>
+
+        </div>
+
+
+        <!-- EARNINGS PREVIEW -->
+
+        <div class="earning-preview">
+
+          <div class="earning-info">
+
+            <div class="earning-title" id="earningPreviewTitle"></div>
+
+            <div
+              class="earning-description"
+              id="earningPreviewDescription"
+            ></div>
+
+          </div>
+
+          <div class="earning-value" id="earningPreviewValue">
+            Rp0
           </div>
 
         </div>
@@ -789,25 +1112,36 @@ button { cursor:pointer; }
           type="submit"
           class="save-btn"
           id="saveButton"
-        >
-          Simpan Data Kendaraan
-        </button>
+        ></button>
 
+
+        <!-- PROGRESS -->
 
         <div id="progressBox" class="progress-box hidden">
 
           <div class="progress-info">
-            <span id="progressLabel">Menyiapkan foto...</span>
+
+            <span id="progressLabel"></span>
+
             <strong id="progressPercent">0%</strong>
+
           </div>
 
           <div class="progress-track">
+
             <div class="progress-fill" id="progressFill"></div>
+
           </div>
 
         </div>
 
-        <div id="formMessage" class="form-message hidden"></div>
+
+        <div
+          id="formMessage"
+          class="form-message hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
 
       </form>
 
@@ -821,42 +1155,47 @@ button { cursor:pointer; }
       <div class="records-header">
 
         <div>
-          <h2 class="section-title">Riwayat Kendaraan</h2>
 
-          <p class="section-desc" style="margin-bottom:0">
-            Dokumentasi seluruh kendaraan yang sudah dikerjakan.
-          </p>
+          <h2 class="section-title" id="recordsTitle"></h2>
+
+          <p
+            class="section-desc"
+            style="margin-bottom:0"
+            id="recordsDescription"
+          ></p>
+
         </div>
+
 
         <input
           id="searchInput"
           class="search"
           type="search"
-          placeholder="Cari plat / merek mobil..."
+          placeholder="Search..."
         >
 
       </div>
 
 
       <div id="recordsGrid" class="records">
-        <div class="loading">
-          Menghubungkan ke database...
-        </div>
+
+        <div class="loading" id="initialLoading"></div>
+
       </div>
 
 
       <div id="emptyState" class="empty hidden">
+
         <div>
+
           <div class="empty-icon">▤</div>
 
-          <strong id="emptyTitle">
-            Belum ada kendaraan
-          </strong>
+          <strong id="emptyTitle"></strong>
 
-          <p id="emptyDescription">
-            Data yang kamu simpan akan muncul di sini.
-          </p>
+          <p id="emptyDescription"></p>
+
         </div>
+
       </div>
 
     </div>
@@ -864,19 +1203,23 @@ button { cursor:pointer; }
   </section>
 
 
-  <div class="footer">
-    CAR RECORD · VEHICLE SERVICE MANAGEMENT
-  </div>
+  <div class="footer" id="footerText"></div>
 
 </main>
 
-<div id="toast" class="toast"></div>
+
+<div
+  id="toast"
+  class="toast"
+  role="status"
+  aria-live="polite"
+></div>
 
 
 <script type="module">
 
 // ============================================
-// 1. FIREBASE SDK
+// 1. FIREBASE IMPORTS
 // ============================================
 
 import { initializeApp } from
@@ -895,7 +1238,7 @@ import {
 
 
 // ============================================
-// 2. FIREBASE CONFIGURATION
+// 2. FIREBASE CONFIG
 // ============================================
 
 const firebaseConfig = {
@@ -908,50 +1251,246 @@ const firebaseConfig = {
   measurementId: "G-TS0YB9NYW8"
 };
 
-
-// Initialize Firebase.
 const app = initializeApp(firebaseConfig);
+
 const db = getFirestore(app);
 
 
 // ============================================
-// 3. ELEMENT REFERENCES
+// 3. TRANSLATIONS
 // ============================================
 
-const recordForm = document.getElementById("recordForm");
+// Seluruh teks antarmuka menggunakan kamus ini.
+// Data kendaraan yang disimpan tetap menggunakan
+// nilai standar agar database tidak berubah saat
+// bahasa aplikasi diganti.
 
-const plateInput = document.getElementById("plate");
-const brandInput = document.getElementById("brand");
-const colorInput = document.getElementById("color");
-const serviceInput = document.getElementById("service");
-const workerInput = document.getElementById("worker");
+const translations = {
 
-const photoInput = document.getElementById("photoInput");
-const photoPreview = document.getElementById("photoPreview");
-const previewImage = document.getElementById("previewImage");
-const removePhoto = document.getElementById("removePhoto");
+  id: {
 
-const saveButton = document.getElementById("saveButton");
+    brandSub: "Manajemen Layanan Kendaraan",
+    online: "Database Online",
 
-const progressBox = document.getElementById("progressBox");
-const progressFill = document.getElementById("progressFill");
-const progressPercent = document.getElementById("progressPercent");
-const progressLabel = document.getElementById("progressLabel");
+    languageTitle: "Ganti bahasa ke Inggris",
 
-const formMessage = document.getElementById("formMessage");
+    eyebrow: "MANAJEMEN KENDARAAN / WORKSPACE",
+    heading: "Catatan Kendaraan.",
+    intro: "Dokumentasikan setiap kendaraan yang kamu kerjakan. Semua data tersimpan secara online.",
 
-const recordsGrid = document.getElementById("recordsGrid");
-const searchInput = document.getElementById("searchInput");
+    totalLabel: "Total Kendaraan",
+    totalCaption: "Seluruh data tercatat",
 
-const emptyState = document.getElementById("emptyState");
-const emptyTitle = document.getElementById("emptyTitle");
-const emptyDescription = document.getElementById("emptyDescription");
+    todayLabel: "Pekerjaan Hari Ini",
+    todayCaption: "Berdasarkan waktu Jakarta",
 
-const totalCount = document.getElementById("totalCount");
-const todayCount = document.getElementById("todayCount");
-const premiumCount = document.getElementById("premiumCount");
+    incomeLabel: "Estimasi Pendapatan",
+    incomeCaption: "Akumulasi seluruh pekerjaan",
 
-const toastElement = document.getElementById("toast");
+    incomeTodayLabel: "Pendapatan Hari Ini",
+    incomeTodayCaption: "Estimasi pekerjaan hari ini",
+
+    formTitle: "Tambah Kendaraan",
+    formDescription: "Masukkan informasi kendaraan dan dokumentasikan fotonya.",
+
+    plateLabel: "Nomor Plat Kendaraan",
+    platePlaceholder: "Contoh: B 1234 ABC",
+
+    brandLabel: "Merek / Model Mobil",
+    brandPlaceholder: "Contoh: Toyota Alphard",
+
+    colorLabel: "Warna Kendaraan",
+    colorPlaceholder: "Contoh: Black / White / Silver",
+
+    serviceLabel: "Jenis Pengerjaan",
+    serviceDefault: "Pilih jenis pengerjaan",
+    premium: "Premium Carwash",
+    regular: "Reguler Carwash",
+
+    workerLabel: "Dikerjakan Oleh",
+    workerDefault: "Pilih pengerjaan",
+    jaka: "Jaka",
+    together: "Berdua",
+
+    photoLabel: "Foto Kendaraan",
+    camera: "Ambil Foto",
+    cameraSub: "Gunakan kamera HP",
+    gallery: "Pilih dari Galeri",
+    gallerySub: "Ambil foto tersimpan",
+    photoCaption: "Format gambar JPG, PNG, WEBP · Maksimal 10 MB. Foto akan otomatis dikompres sebelum disimpan.",
+    removePhoto: "Hapus Foto",
+    noPhotoName: "Foto kendaraan",
+
+    earningPreviewTitle: "Estimasi Pendapatan Pekerjaan",
+    earningPreviewDescription: "Dihitung berdasarkan layanan dan pilihan pengerjaan.",
+    selectServiceFirst: "Pilih layanan dan pekerja untuk menghitung pendapatan.",
+
+    save: "Simpan Data Kendaraan",
+    saving: "Menyimpan data...",
+    preparing: "Menyiapkan foto...",
+    compressing: "Mengompres foto...",
+    savingDatabase: "Menyimpan ke database...",
+    successProgress: "Data berhasil disimpan!",
+
+    recordsTitle: "Riwayat Kendaraan",
+    recordsDescription: "Dokumentasi seluruh kendaraan yang sudah dikerjakan.",
+    searchPlaceholder: "Cari plat / merek mobil...",
+
+    emptyTitle: "Belum ada kendaraan",
+    emptyDescription: "Data kendaraan yang kamu simpan akan muncul di sini.",
+    notFoundTitle: "Kendaraan tidak ditemukan",
+    notFoundDescription: "Coba gunakan plat nomor, merek, atau warna lainnya.",
+
+    color: "Warna kendaraan",
+    serviceDetail: "Jenis pengerjaan",
+    workerDetail: "Dikerjakan oleh",
+    earningDetail: "Estimasi pendapatan",
+
+    footer: "CAR RECORD · MANAJEMEN LAYANAN KENDARAAN",
+
+    dateLocale: "id-ID",
+    currencyLocale: "id-ID",
+
+    messages: {
+
+      missingFields: "Lengkapi seluruh informasi kendaraan.",
+      noPhoto: "Pilih foto kendaraan menggunakan kamera atau galeri.",
+      invalidPhoto: "File harus berupa gambar.",
+      photoTooLarge: "Ukuran foto asli maksimal 10 MB.",
+      photoReadError: "Foto tidak dapat dibaca. Coba gunakan JPG atau PNG.",
+      photoCompressError: "Gagal mengompres foto.",
+      canvasError: "Browser tidak mendukung pemrosesan foto.",
+      photoTooBigForDatabase: "Foto masih terlalu besar untuk Firestore. Pilih foto lain atau gunakan resolusi lebih rendah.",
+      savingSuccess: "Kendaraan berhasil disimpan!",
+      saveError: "Gagal menyimpan data.",
+      loadError: "Gagal memuat data kendaraan.",
+      permissionError: "Firestore menolak akses. Periksa Firestore Rules.",
+      quotaError: "Kuota database sudah tercapai.",
+      networkError: "Koneksi internet atau database bermasalah.",
+      genericError: "Terjadi kesalahan. Silakan coba kembali.",
+      chooseImage: "Pilih foto kendaraan terlebih dahulu.",
+      uploadImage: "Menyiapkan foto kendaraan...",
+      imageOptimized: "Foto berhasil dioptimalkan. Menyimpan informasi kendaraan...",
+      unexpectedError: "Gagal memproses data.",
+      savedWithId: "Data berhasil disimpan. ID: "
+
+    }
+
+  },
+
+
+  en: {
+
+    brandSub: "Vehicle Service Management",
+    online: "Online Database",
+
+    languageTitle: "Switch language to Indonesian",
+
+    eyebrow: "VEHICLE MANAGEMENT / WORKSPACE",
+    heading: "Vehicle Records.",
+    intro: "Document every vehicle you work on. All records are stored online.",
+
+    totalLabel: "Total Vehicles",
+    totalCaption: "All recorded vehicles",
+
+    todayLabel: "Today's Jobs",
+    todayCaption: "Based on Jakarta time",
+
+    incomeLabel: "Estimated Earnings",
+    incomeCaption: "Total estimated earnings",
+
+    incomeTodayLabel: "Today's Earnings",
+    incomeTodayCaption: "Estimated earnings today",
+
+    formTitle: "Add Vehicle",
+    formDescription: "Enter vehicle information and upload its photo.",
+
+    plateLabel: "Vehicle License Plate",
+    platePlaceholder: "Example: B 1234 ABC",
+
+    brandLabel: "Car Make / Model",
+    brandPlaceholder: "Example: Toyota Alphard",
+
+    colorLabel: "Vehicle Color",
+    colorPlaceholder: "Example: Black / White / Silver",
+
+    serviceLabel: "Service Type",
+    serviceDefault: "Select a service",
+    premium: "Premium Car Wash",
+    regular: "Regular Car Wash",
+
+    workerLabel: "Performed By",
+    workerDefault: "Select a worker",
+    jaka: "Jaka",
+    together: "Two People",
+
+    photoLabel: "Vehicle Photo",
+    camera: "Take Photo",
+    cameraSub: "Use your phone camera",
+    gallery: "Choose from Gallery",
+    gallerySub: "Select a saved photo",
+    photoCaption: "JPG, PNG, WEBP images · Maximum 10 MB. Photos are automatically compressed before saving.",
+    removePhoto: "Remove Photo",
+    noPhotoName: "Vehicle photo",
+
+    earningPreviewTitle: "Estimated Job Earnings",
+    earningPreviewDescription: "Calculated from the selected service and worker.",
+    selectServiceFirst: "Select a service and worker to calculate earnings.",
+
+    save: "Save Vehicle Record",
+    saving: "Saving data...",
+    preparing: "Preparing photo...",
+    compressing: "Compressing photo...",
+    savingDatabase: "Saving to database...",
+    successProgress: "Successfully saved!",
+
+    recordsTitle: "Vehicle History",
+    recordsDescription: "Documentation of all completed vehicle services.",
+    searchPlaceholder: "Search plate / car make...",
+
+    emptyTitle: "No Vehicles Yet",
+    emptyDescription: "Your saved vehicle records will appear here.",
+    notFoundTitle: "No Vehicles Found",
+    notFoundDescription: "Try another plate number, make, or color.",
+
+    color: "Vehicle color",
+    serviceDetail: "Service type",
+    workerDetail: "Performed by",
+    earningDetail: "Estimated earnings",
+
+    footer: "CAR RECORD · VEHICLE SERVICE MANAGEMENT",
+
+    dateLocale: "en-GB",
+    currencyLocale: "en-US",
+
+    messages: {
+
+      missingFields: "Please complete all vehicle information.",
+      noPhoto: "Please select a vehicle photo using your camera or gallery.",
+      invalidPhoto: "The selected file must be an image.",
+      photoTooLarge: "The original photo must not exceed 10 MB.",
+      photoReadError: "Unable to read this photo. Try a JPG or PNG image.",
+      photoCompressError: "Unable to compress the photo.",
+      canvasError: "Your browser does not support photo processing.",
+      photoTooBigForDatabase: "The photo is still too large for Firestore. Choose another photo or use a lower resolution.",
+      savingSuccess: "Vehicle successfully saved!",
+      saveError: "Failed to save the record.",
+      loadError: "Failed to load vehicle records.",
+      permissionError: "Firestore denied access. Check your Firestore Rules.",
+      quotaError: "The database quota has been reached.",
+      networkError: "There is a problem with your internet connection or database.",
+      genericError: "Something went wrong. Please try again.",
+      chooseImage: "Please select a vehicle photo first.",
+      uploadImage: "Preparing vehicle photo...",
+      imageOptimized: "Photo optimized. Saving vehicle information...",
+      unexpectedError: "Unable to process the data.",
+      savedWithId: "Successfully saved. ID: "
+
+    }
+
+  }
+
+};
 
 
 // ============================================
@@ -959,19 +1498,406 @@ const toastElement = document.getElementById("toast");
 // ============================================
 
 let allRecords = [];
-let unsubscribeRecords = null;
+let selectedPhoto = null;
 let previewURL = null;
+let unsubscribeRecords = null;
 let toastTimer = null;
 let isSaving = false;
 
+let currentLanguage = "id";
+
+try {
+
+  const savedLanguage = localStorage.getItem("carRecordLanguage");
+
+  if (savedLanguage === "id" || savedLanguage === "en") {
+    currentLanguage = savedLanguage;
+  }
+
+} catch (error) {
+  console.warn("Language preference storage unavailable.");
+}
+
 
 // ============================================
-// 5. NOTIFICATIONS
+// 5. ELEMENT REFERENCES
 // ============================================
 
-function showToast(message) {
+const $ = id => document.getElementById(id);
 
-  toastElement.textContent = message;
+const languageToggle = $("languageToggle");
+
+const recordForm = $("recordForm");
+
+const plateInput = $("plate");
+const brandInput = $("brand");
+const colorInput = $("color");
+const serviceInput = $("service");
+const workerInput = $("worker");
+
+const cameraInput = $("cameraInput");
+const galleryInput = $("galleryInput");
+
+const cameraButton = $("cameraButton");
+const galleryButton = $("galleryButton");
+
+const photoPreview = $("photoPreview");
+const previewImage = $("previewImage");
+const previewFileName = $("previewFileName");
+const removePhoto = $("removePhoto");
+
+const saveButton = $("saveButton");
+
+const progressBox = $("progressBox");
+const progressFill = $("progressFill");
+const progressPercent = $("progressPercent");
+const progressLabel = $("progressLabel");
+
+const formMessage = $("formMessage");
+
+const recordsGrid = $("recordsGrid");
+const searchInput = $("searchInput");
+
+const emptyState = $("emptyState");
+const emptyTitle = $("emptyTitle");
+const emptyDescription = $("emptyDescription");
+
+const toastElement = $("toast");
+
+
+// ============================================
+// 6. TRANSLATION HELPER
+// ============================================
+
+function t(key) {
+  return translations[currentLanguage][key] ?? key;
+}
+
+
+function message(key) {
+  return translations[currentLanguage].messages[key] ??
+    translations[currentLanguage].messages.genericError;
+}
+
+
+// ============================================
+// 7. APPLY FULL LANGUAGE
+// ============================================
+
+function applyLanguage() {
+
+  const lang = translations[currentLanguage];
+
+  document.documentElement.lang = currentLanguage;
+
+  document.documentElement.setAttribute(
+    "dir",
+    "ltr"
+  );
+
+
+  // Header.
+
+  $("brandSub").textContent = lang.brandSub;
+  $("onlineLabel").textContent = lang.online;
+
+  languageToggle.textContent =
+    currentLanguage === "id" ? "EN" : "ID";
+
+  languageToggle.title = lang.languageTitle;
+  languageToggle.setAttribute("aria-label", lang.languageTitle);
+
+
+  // Main heading.
+
+  $("eyebrow").textContent = lang.eyebrow;
+  $("pageHeading").textContent = lang.heading;
+  $("pageIntro").textContent = lang.intro;
+
+
+  // Dashboard.
+
+  $("statTotalLabel").textContent = lang.totalLabel;
+  $("statTotalCaption").textContent = lang.totalCaption;
+
+  $("statTodayLabel").textContent = lang.todayLabel;
+  $("statTodayCaption").textContent = lang.todayCaption;
+
+  $("statIncomeLabel").textContent = lang.incomeLabel;
+  $("statIncomeCaption").textContent = lang.incomeCaption;
+
+  $("statIncomeTodayLabel").textContent = lang.incomeTodayLabel;
+  $("statIncomeTodayCaption").textContent = lang.incomeTodayCaption;
+
+
+  // Form.
+
+  $("formTitle").textContent = lang.formTitle;
+  $("formDescription").textContent = lang.formDescription;
+
+  $("plateLabel").textContent = lang.plateLabel;
+  plateInput.placeholder = lang.platePlaceholder;
+
+  $("brandLabel").textContent = lang.brandLabel;
+  brandInput.placeholder = lang.brandPlaceholder;
+
+  $("colorLabel").textContent = lang.colorLabel;
+  colorInput.placeholder = lang.colorPlaceholder;
+
+  $("serviceLabel").textContent = lang.serviceLabel;
+
+  $("serviceDefaultOption").textContent = lang.serviceDefault;
+  $("premiumOption").textContent = lang.premium;
+  $("regularOption").textContent = lang.regular;
+
+  $("workerLabel").textContent = lang.workerLabel;
+  $("workerDefaultOption").textContent = lang.workerDefault;
+  $("togetherOption").textContent = lang.together;
+
+  // Native Jaka name remains unchanged.
+
+
+  // Photo controls.
+
+  $("photoLabel").textContent = lang.photoLabel;
+
+  $("cameraTitle").textContent = lang.camera;
+  $("cameraSubtitle").textContent = lang.cameraSub;
+
+  $("galleryTitle").textContent = lang.gallery;
+  $("gallerySubtitle").textContent = lang.gallerySub;
+
+  $("photoCaption").textContent = lang.photoCaption;
+
+  removePhoto.textContent = lang.removePhoto;
+
+
+  // Earnings.
+
+  $("earningPreviewTitle").textContent = lang.earningPreviewTitle;
+  $("earningPreviewDescription").textContent = lang.earningPreviewDescription;
+
+
+  // Save.
+
+  saveButton.textContent = isSaving ? lang.saving : lang.save;
+
+
+  // Records.
+
+  $("recordsTitle").textContent = lang.recordsTitle;
+  $("recordsDescription").textContent = lang.recordsDescription;
+
+  searchInput.placeholder = lang.searchPlaceholder;
+
+
+  // Empty state.
+
+  $("footerText").textContent = lang.footer;
+
+
+  // Progress.
+
+  if (!isSaving) {
+    $("initialLoading").textContent = lang.online;
+  }
+
+
+  // Re-render dynamic content using the selected language.
+
+  updateEarningsPreview();
+  renderDashboard();
+  renderRecords();
+
+  if (formMessage.textContent) {
+    // Pesan yang sedang tampil akan diperbarui
+    // melalui render status pada pergantian bahasa.
+    const status = formMessage.dataset.status;
+
+    if (status) {
+      formMessage.textContent = message(status);
+    }
+  }
+
+}
+
+
+// ============================================
+// 8. LANGUAGE SWITCHER
+// ============================================
+
+languageToggle.addEventListener("click", () => {
+
+  currentLanguage =
+    currentLanguage === "id" ? "en" : "id";
+
+  try {
+    localStorage.setItem(
+      "carRecordLanguage",
+      currentLanguage
+    );
+  } catch (error) {
+    console.warn("Could not save language preference.");
+  }
+
+  applyLanguage();
+
+  showToast(
+    currentLanguage === "id"
+      ? "Bahasa Indonesia aktif."
+      : "English language activated."
+  );
+
+});
+
+
+// ============================================
+// 9. CURRENCY FORMAT
+// ============================================
+
+function formatMoney(value) {
+
+  const amount = Math.round(Number(value) || 0);
+
+  return new Intl.NumberFormat(
+    translations[currentLanguage].currencyLocale,
+    {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }
+  ).format(amount);
+
+}
+
+
+// ============================================
+// 10. EARNINGS CALCULATION
+// ============================================
+
+// Tarif sesuai instruksi:
+//
+// Premium Carwash:
+// Jaka   = Rp20.000
+// Berdua = Rp10.000
+//
+// Reguler Carwash:
+// Jaka   = Rp6.000
+// Berdua = Rp3.000
+
+function calculateEarnings(service, worker) {
+
+  const rates = {
+
+    "Premium Carwash": {
+      "Jaka": 20000,
+      "Berdua": 10000
+    },
+
+    "Reguler Carwash": {
+      "Jaka": 6000,
+      "Berdua": 3000
+    }
+
+  };
+
+  return rates[service]?.[worker] ?? 0;
+
+}
+
+
+function getRecordEarnings(record) {
+
+  // Gunakan nilai yang sudah tersimpan agar histori
+  // pendapatan tidak berubah ketika tarif diperbarui.
+
+  if (
+    record.estimatedEarnings !== undefined &&
+    record.estimatedEarnings !== null &&
+    Number.isFinite(Number(record.estimatedEarnings))
+  ) {
+    return Number(record.estimatedEarnings);
+  }
+
+  // Kompatibilitas dengan data lama yang belum memiliki
+  // field estimatedEarnings.
+
+  return calculateEarnings(
+    record.service,
+    record.worker
+  );
+
+}
+
+
+function updateEarningsPreview() {
+
+  const service = serviceInput.value;
+  const worker = workerInput.value;
+
+  const valid = Boolean(service && worker);
+
+  if (!valid) {
+
+    $("earningPreviewValue").textContent = formatMoney(0);
+
+    $("earningPreviewDescription").textContent =
+      t("selectServiceFirst");
+
+    return;
+
+  }
+
+  const amount = calculateEarnings(service, worker);
+
+  $("earningPreviewValue").textContent =
+    formatMoney(amount);
+
+  $("earningPreviewDescription").textContent =
+    `${getServiceLabel(service)} · ${getWorkerLabel(worker)}`;
+
+}
+
+
+serviceInput.addEventListener("change", updateEarningsPreview);
+
+workerInput.addEventListener("change", updateEarningsPreview);
+
+
+// ============================================
+// 11. SERVICE & WORKER TRANSLATION
+// ============================================
+
+function getServiceLabel(service) {
+
+  if (service === "Premium Carwash") return t("premium");
+
+  if (service === "Reguler Carwash") return t("regular");
+
+  return service || "-";
+
+}
+
+
+function getWorkerLabel(worker) {
+
+  if (worker === "Jaka") return t("jaka");
+
+  if (worker === "Berdua") return t("together");
+
+  return worker || "-";
+
+}
+
+
+// ============================================
+// 12. NOTIFICATIONS
+// ============================================
+
+function showToast(text) {
+
+  toastElement.textContent = text;
+
   toastElement.classList.add("show");
 
   clearTimeout(toastTimer);
@@ -983,11 +1909,22 @@ function showToast(message) {
 }
 
 
-function showMessage(message, type = "success") {
+function showMessage(text, type = "success", key = "") {
 
-  formMessage.textContent = message;
+  formMessage.textContent = text;
+
+  formMessage.dataset.status = key;
+
   formMessage.className = `form-message ${type}`;
+
   formMessage.classList.remove("hidden");
+
+}
+
+
+function showTranslatedMessage(key, type = "error") {
+
+  showMessage(message(key), type, key);
 
 }
 
@@ -995,93 +1932,91 @@ function showMessage(message, type = "success") {
 function hideMessage() {
 
   formMessage.textContent = "";
+  formMessage.dataset.status = "";
   formMessage.classList.add("hidden");
 
 }
 
 
 // ============================================
-// 6. ERROR HANDLING
+// 13. ERROR HANDLING
 // ============================================
 
 function explainError(error) {
 
-  const code = error?.code || "";
-  const message = error?.message || "";
+  console.error("FIREBASE ERROR:", error);
 
-  console.error("FIREBASE ERROR:", {
-    code,
-    message,
-    error
-  });
+  const code = error?.code || "";
 
   const errors = {
 
-    "permission-denied":
-      "Firestore menolak akses. Pastikan Rules car_records sudah dipublikasikan.",
+    "permission-denied": "permissionError",
 
-    "unavailable":
-      "Database tidak tersedia. Periksa koneksi internet.",
+    "resource-exhausted": "quotaError",
 
-    "invalid-argument":
-      "Data yang dikirim tidak valid.",
+    "unavailable": "networkError",
 
-    "resource-exhausted":
-      "Kuota Firestore sudah tercapai.",
+    "deadline-exceeded": "networkError",
 
-    "failed-precondition":
-      "Firestore belum siap. Periksa konfigurasi database.",
-
-    "deadline-exceeded":
-      "Koneksi ke Firebase terlalu lama. Coba lagi."
+    "failed-precondition": "networkError"
 
   };
 
-  return `${errors[code] || message || "Terjadi kesalahan."} [${code || "unknown"}]`;
+  const key = errors[code] || "genericError";
+
+  return {
+    text: message(key),
+    key,
+    code
+  };
 
 }
 
 
 // ============================================
-// 7. PHOTO VALIDATION
+// 14. PHOTO INPUT - CAMERA / GALLERY
 // ============================================
 
-function validatePhoto(file) {
-
-  if (!file) {
-    return "Pilih foto kendaraan terlebih dahulu.";
-  }
-
-  if (!file.type || !file.type.startsWith("image/")) {
-    return "File harus berupa gambar.";
-  }
-
-  if (file.size > 10 * 1024 * 1024) {
-    return "Ukuran foto asli maksimal 10 MB.";
-  }
-
-  return null;
-
-}
+// Kamera belakang HP.
+cameraButton.addEventListener("click", () => {
+  cameraInput.click();
+});
 
 
-// ============================================
-// 8. IMAGE PREVIEW
-// ============================================
+// Galeri foto.
+galleryButton.addEventListener("click", () => {
+  galleryInput.click();
+});
 
-photoInput.addEventListener("change", () => {
 
-  const file = photoInput.files?.[0];
+// Shared photo handler.
+function handlePhotoSelection(file) {
 
   if (!file) return;
 
-  const error = validatePhoto(file);
+  hideMessage();
 
-  if (error) {
-    showToast(error);
-    photoInput.value = "";
+  if (!file.type || !file.type.startsWith("image/")) {
+
+    selectedPhoto = null;
+
+    showTranslatedMessage("invalidPhoto");
+
     return;
+
   }
+
+  if (file.size > 10 * 1024 * 1024) {
+
+    selectedPhoto = null;
+
+    showTranslatedMessage("photoTooLarge");
+
+    return;
+
+  }
+
+  selectedPhoto = file;
 
   if (previewURL) {
     URL.revokeObjectURL(previewURL);
@@ -1091,14 +2026,35 @@ photoInput.addEventListener("change", () => {
 
   previewImage.src = previewURL;
 
+  previewFileName.textContent = file.name || t("noPhotoName");
+
   photoPreview.classList.remove("hidden");
 
-  hideMessage();
+}
+
+
+cameraInput.addEventListener("change", event => {
+
+  handlePhotoSelection(event.target.files?.[0]);
+
+  // Reset input so the same file can be selected again.
+  cameraInput.value = "";
+
+});
+
+
+galleryInput.addEventListener("change", event => {
+
+  handlePhotoSelection(event.target.files?.[0]);
+
+  galleryInput.value = "";
 
 });
 
 
 function clearPhoto() {
+
+  selectedPhoto = null;
 
   if (previewURL) {
     URL.revokeObjectURL(previewURL);
@@ -1107,42 +2063,55 @@ function clearPhoto() {
 
   previewImage.removeAttribute("src");
 
+  previewFileName.textContent = "";
+
   photoPreview.classList.add("hidden");
 
-  photoInput.value = "";
+  cameraInput.value = "";
+  galleryInput.value = "";
 
 }
 
 
-removePhoto.addEventListener("click", clearPhoto);
+removePhoto.addEventListener("click", () => {
+
+  clearPhoto();
+
+  showToast(
+    currentLanguage === "id"
+      ? "Foto dihapus."
+      : "Photo removed."
+  );
+
+});
 
 
 // ============================================
-// 9. IMAGE COMPRESSION
+// 15. IMAGE VALIDATION & COMPRESSION
 // ============================================
-
-// Foto disimpan di Firestore, bukan Firebase Storage.
-// Target ukuran data URI maksimal 450 KB karakter.
-// Ini menjaga ukuran dokumen tetap jauh di bawah
-// batas Firestore sebesar 1 MiB.
 
 function loadImage(file) {
 
   return new Promise((resolve, reject) => {
 
     const url = URL.createObjectURL(file);
+
     const image = new Image();
 
     image.onload = () => {
+
       URL.revokeObjectURL(url);
+
       resolve(image);
+
     };
 
     image.onerror = () => {
+
       URL.revokeObjectURL(url);
-      reject(new Error(
-        "Foto tidak bisa dibaca. Gunakan JPG atau PNG."
-      ));
+
+      reject(new Error("PHOTO_READ"));
+
     };
 
     image.src = url;
@@ -1158,8 +2127,10 @@ function canvasToBlob(canvas, quality) {
 
     canvas.toBlob(
       blob => {
+
         if (blob) resolve(blob);
-        else reject(new Error("Gagal mengompres foto."));
+        else reject(new Error("PHOTO_COMPRESS"));
+
       },
       "image/jpeg",
       quality
@@ -1179,7 +2150,7 @@ function blobToDataURL(blob) {
     reader.onload = () => resolve(reader.result);
 
     reader.onerror = () => reject(
-      new Error("Gagal membaca hasil foto.")
+      new Error("PHOTO_COMPRESS")
     );
 
     reader.readAsDataURL(blob);
@@ -1191,7 +2162,7 @@ function blobToDataURL(blob) {
 
 async function compressImage(file) {
 
-  progressLabel.textContent = "Membuka foto...";
+  progressLabel.textContent = t("preparing");
 
   const image = await loadImage(file);
 
@@ -1199,8 +2170,9 @@ async function compressImage(file) {
   const originalHeight = image.naturalHeight || image.height;
 
   if (!originalWidth || !originalHeight) {
-    throw new Error("Dimensi foto tidak valid.");
+    throw new Error("PHOTO_READ");
   }
+
 
   const dimensions = [
     1440,
@@ -1220,13 +2192,22 @@ async function compressImage(file) {
     0.42
   ];
 
-  const maxDataURLLength = 450 * 1024;
+
+  // Base64 length is limited to 400 KB.
+  // This leaves comfortable room under Firestore's
+  // 1 MiB document limit.
+
+  const maxDataURLLength = 400 * 1024;
+
 
   for (const maxDimension of dimensions) {
 
     const scale = Math.min(
       1,
-      maxDimension / Math.max(originalWidth, originalHeight)
+      maxDimension / Math.max(
+        originalWidth,
+        originalHeight
+      )
     );
 
     const width = Math.max(
@@ -1249,22 +2230,31 @@ async function compressImage(file) {
     });
 
     if (!context) {
-      throw new Error("Browser tidak mendukung pemrosesan foto.");
+      throw new Error("CANVAS");
     }
 
     context.fillStyle = "#ffffff";
+
     context.fillRect(0, 0, width, height);
 
-    context.drawImage(image, 0, 0, width, height);
+    context.drawImage(
+      image,
+      0,
+      0,
+      width,
+      height
+    );
+
 
     for (const quality of qualities) {
 
-      progressLabel.textContent =
-        `Mengoptimalkan foto ${width} × ${height}...`;
+      progressLabel.textContent = t("compressing");
 
-      const blob = await canvasToBlob(canvas, quality);
+      const blob = await canvasToBlob(
+        canvas,
+        quality
+      );
 
-      // Estimasi panjang base64 sebelum konversi.
       const estimatedLength =
         Math.ceil(blob.size / 3) * 4 + 30;
 
@@ -1292,15 +2282,13 @@ async function compressImage(file) {
 
   }
 
-  throw new Error(
-    "Foto terlalu besar untuk disimpan di Firestore. Pilih foto yang lebih kecil."
-  );
+  throw new Error("PHOTO_TOO_BIG");
 
 }
 
 
 // ============================================
-// 10. DATE & TIME
+// 16. DATE & TIME
 // ============================================
 
 function getRecordDate(record) {
@@ -1320,28 +2308,30 @@ function getRecordDate(record) {
 
 function formatDate(date) {
 
-  return new Intl.DateTimeFormat("id-ID", {
-
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Jakarta"
-
-  }).format(date);
+  return new Intl.DateTimeFormat(
+    translations[currentLanguage].dateLocale,
+    {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Jakarta"
+    }
+  ).format(date);
 
 }
 
 
 function formatTime(date) {
 
-  return new Intl.DateTimeFormat("id-ID", {
-
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Asia/Jakarta"
-
-  }).format(date);
+  return new Intl.DateTimeFormat(
+    translations[currentLanguage].dateLocale,
+    {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Jakarta"
+    }
+  ).format(date);
 
 }
 
@@ -1367,175 +2357,7 @@ function jakartaDateKey(date) {
 
 
 // ============================================
-// 11. SAVE VEHICLE DATA TO FIRESTORE
-// ============================================
-
-recordForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  if (isSaving) return;
-
-  hideMessage();
-
-  const plate = plateInput.value.trim().toUpperCase();
-  const brand = brandInput.value.trim();
-  const color = colorInput.value.trim();
-
-  const service = serviceInput.value;
-  const worker = workerInput.value;
-
-  const photo = photoInput.files?.[0];
-
-
-  // Validate all fields.
-
-  if (!plate || !brand || !color || !service || !worker) {
-
-    showMessage(
-      "Lengkapi seluruh informasi kendaraan.",
-      "error"
-    );
-
-    return;
-
-  }
-
-  const photoError = validatePhoto(photo);
-
-  if (photoError) {
-
-    showMessage(photoError, "error");
-
-    return;
-
-  }
-
-
-  isSaving = true;
-
-  saveButton.disabled = true;
-
-  saveButton.textContent = "Menyiapkan data...";
-
-  progressBox.classList.remove("hidden");
-
-  progressFill.style.width = "5%";
-
-  progressPercent.textContent = "5%";
-
-
-  try {
-
-    // STEP 1: Compress image.
-
-    const compressed = await compressImage(photo);
-
-    progressFill.style.width = "65%";
-
-    progressPercent.textContent = "65%";
-
-    progressLabel.textContent =
-      "Foto berhasil dioptimalkan. Menyimpan data...";
-
-
-    // STEP 2: Prepare document.
-
-    const recordData = {
-
-      plate: plate,
-
-      brand: brand,
-
-      color: color,
-
-      service: service,
-
-      worker: worker,
-
-      // Photo saved directly in Firestore.
-      photoData: compressed.dataURL,
-
-      imageWidth: compressed.width,
-
-      imageHeight: compressed.height,
-
-      imageSize: compressed.size,
-
-      createdAt: serverTimestamp(),
-
-      createdAtClient: Date.now()
-
-    };
-
-
-    // STEP 3: Save to collection.
-
-    const documentReference = await addDoc(
-      collection(db, "car_records"),
-      recordData
-    );
-
-
-    // STEP 4: Success.
-
-    progressFill.style.width = "100%";
-
-    progressPercent.textContent = "100%";
-
-    progressLabel.textContent = "Data berhasil disimpan!";
-
-    recordForm.reset();
-
-    clearPhoto();
-
-    showMessage(
-      `Berhasil disimpan. ID data: ${documentReference.id}`,
-      "success"
-    );
-
-    showToast("Kendaraan berhasil disimpan!");
-
-
-    console.log(
-      "VEHICLE SAVED:",
-      documentReference.id
-    );
-
-
-  } catch (error) {
-
-    console.error("SAVE ERROR:", error);
-
-    const errorMessage = explainError(error);
-
-    showMessage(errorMessage, "error");
-
-    showToast(errorMessage);
-
-  } finally {
-
-    isSaving = false;
-
-    saveButton.disabled = false;
-
-    saveButton.textContent = "Simpan Data Kendaraan";
-
-    setTimeout(() => {
-
-      progressBox.classList.add("hidden");
-
-      progressFill.style.width = "0%";
-
-    }, 1800);
-
-  }
-
-});
-
-
-// ============================================
-// 12. SAFE DATA HANDLING
+// 17. SAFE HTML
 // ============================================
 
 function escapeHTML(value) {
@@ -1557,9 +2379,15 @@ function escapeHTML(value) {
 }
 
 
+// ============================================
+// 18. COMPATIBLE IMAGE SOURCE
+// ============================================
+
+// photoData = new Firestore image format.
+// photoURL  = previous Firebase Storage records.
+
 function getPhotoSource(record) {
 
-  // New records: compressed Base64 data URI.
   if (
     typeof record.photoData === "string" &&
     record.photoData.startsWith("data:image/")
@@ -1567,7 +2395,6 @@ function getPhotoSource(record) {
     return record.photoData;
   }
 
-  // Compatibility with older records using Firebase Storage.
   if (typeof record.photoURL === "string") {
 
     try {
@@ -1588,15 +2415,13 @@ function getPhotoSource(record) {
 
 
 // ============================================
-// 13. FIRESTORE REALTIME LISTENER
+// 19. FIRESTORE REALTIME
 // ============================================
 
 function startRealtimeListener() {
 
   recordsGrid.innerHTML = `
-    <div class="loading">
-      Mengambil data kendaraan dari Firebase...
-    </div>
+    <div class="loading">${escapeHTML(t("online"))}</div>
   `;
 
   const recordsQuery = query(
@@ -1609,41 +2434,37 @@ function startRealtimeListener() {
 
     recordsQuery,
 
-    (snapshot) => {
+    snapshot => {
 
       allRecords = snapshot.docs.map(doc => ({
-
         id: doc.id,
         ...doc.data()
-
       }));
 
       renderDashboard();
 
       renderRecords();
 
-      console.log(
-        "Firestore records loaded:",
-        allRecords.length
-      );
-
     },
 
-    (error) => {
+    error => {
 
-      console.error("FIRESTORE LISTENER ERROR:", error);
+      console.error("FIRESTORE ERROR:", error);
 
       recordsGrid.innerHTML = "";
 
+      const info = explainError(error);
+
       emptyState.classList.remove("hidden");
 
-      emptyTitle.textContent =
-        "Gagal memuat data";
+      emptyTitle.textContent = t("loadError");
 
       emptyDescription.textContent =
-        explainError(error);
+        `${info.text} (${info.code})`;
 
-      showToast(explainError(error));
+      showToast(
+        `${info.text} (${info.code})`
+      );
 
     }
 
@@ -1653,40 +2474,60 @@ function startRealtimeListener() {
 
 
 // ============================================
-// 14. DASHBOARD STATISTICS
+// 20. DASHBOARD STATISTICS
 // ============================================
 
 function renderDashboard() {
 
-  const today = jakartaDateKey(new Date());
+  const todayKey = jakartaDateKey(new Date());
 
   const todayRecords = allRecords.filter(record => {
 
     return jakartaDateKey(
       getRecordDate(record)
-    ) === today;
+    ) === todayKey;
 
   });
 
 
-  const premiumRecords = allRecords.filter(record => {
+  // Total estimated earnings.
+  const totalIncome = allRecords.reduce(
+    (sum, record) => sum + getRecordEarnings(record),
+    0
+  );
 
-    return record.service === "Premium Carwash";
 
-  });
+  // Today's estimated earnings.
+  const todayIncome = todayRecords.reduce(
+    (sum, record) => sum + getRecordEarnings(record),
+    0
+  );
 
 
-  totalCount.textContent = allRecords.length;
+  $("totalCount").textContent =
+    allRecords.length.toLocaleString(
+      translations[currentLanguage].currencyLocale
+    );
 
-  todayCount.textContent = todayRecords.length;
 
-  premiumCount.textContent = premiumRecords.length;
+  $("todayCount").textContent =
+    todayRecords.length.toLocaleString(
+      translations[currentLanguage].currencyLocale
+    );
+
+
+  $("incomeCount").textContent =
+    formatMoney(totalIncome);
+
+
+  $("incomeTodayCount").textContent =
+    formatMoney(todayIncome);
 
 }
 
 
 // ============================================
-// 15. VEHICLE CARD RENDERER
+// 21. RENDER VEHICLE RECORDS
 // ============================================
 
 function renderRecords() {
@@ -1703,8 +2544,8 @@ function renderRecords() {
       record.plate,
       record.brand,
       record.color,
-      record.service,
-      record.worker
+      getServiceLabel(record.service),
+      getWorkerLabel(record.worker)
 
     ].join(" ").toLowerCase();
 
@@ -1722,19 +2563,17 @@ function renderRecords() {
 
     if (allRecords.length === 0) {
 
-      emptyTitle.textContent =
-        "Belum ada kendaraan";
+      emptyTitle.textContent = t("emptyTitle");
 
       emptyDescription.textContent =
-        "Data yang kamu simpan akan muncul di sini.";
+        t("emptyDescription");
 
     } else {
 
-      emptyTitle.textContent =
-        "Kendaraan tidak ditemukan";
+      emptyTitle.textContent = t("notFoundTitle");
 
       emptyDescription.textContent =
-        "Coba gunakan plat nomor, merek, atau warna lainnya.";
+        t("notFoundDescription");
 
     }
 
@@ -1752,12 +2591,15 @@ function renderRecords() {
 
     const photoSource = getPhotoSource(record);
 
+    const earnings = getRecordEarnings(record);
+
+
     const card = document.createElement("article");
 
     card.className = "vehicle";
 
 
-    // Image.
+    // Image area.
 
     const imageContainer = document.createElement("div");
 
@@ -1770,7 +2612,7 @@ function renderRecords() {
 
       img.src = photoSource;
 
-      img.alt = "Foto " + (record.brand || "kendaraan");
+      img.alt = `${record.brand || "Vehicle"} photograph`;
 
       img.loading = "lazy";
 
@@ -1778,7 +2620,11 @@ function renderRecords() {
 
         imageContainer.innerHTML = `
           <div class="image-fallback">
-            Foto tidak dapat ditampilkan
+            ${escapeHTML(
+              currentLanguage === "id"
+                ? "Foto tidak dapat ditampilkan"
+                : "Unable to display photo"
+            )}
           </div>
         `;
 
@@ -1790,14 +2636,18 @@ function renderRecords() {
 
       imageContainer.innerHTML = `
         <div class="image-fallback">
-          Foto tidak tersedia
+          ${escapeHTML(
+            currentLanguage === "id"
+              ? "Foto tidak tersedia"
+              : "Photo unavailable"
+          )}
         </div>
       `;
 
     }
 
 
-    // Details.
+    // Vehicle details.
 
     const body = document.createElement("div");
 
@@ -1820,7 +2670,7 @@ function renderRecords() {
         </div>
 
         <span class="tag">
-          ${escapeHTML(record.service || "-")}
+          ${escapeHTML(getServiceLabel(record.service))}
         </span>
 
       </div>
@@ -1829,19 +2679,28 @@ function renderRecords() {
       <div class="detail-list">
 
         <div class="detail">
-          <span>Warna kendaraan</span>
+          <span>${escapeHTML(t("color"))}</span>
           <strong>${escapeHTML(record.color || "-")}</strong>
         </div>
 
         <div class="detail">
-          <span>Jenis pengerjaan</span>
-          <strong>${escapeHTML(record.service || "-")}</strong>
+          <span>${escapeHTML(t("serviceDetail"))}</span>
+          <strong>${escapeHTML(getServiceLabel(record.service))}</strong>
         </div>
 
         <div class="detail">
-          <span>Dikerjakan oleh</span>
-          <strong>${escapeHTML(record.worker || "-")}</strong>
+          <span>${escapeHTML(t("workerDetail"))}</span>
+          <strong>${escapeHTML(getWorkerLabel(record.worker))}</strong>
         </div>
+
+      </div>
+
+
+      <div class="vehicle-earning">
+
+        <span>${escapeHTML(t("earningDetail"))}</span>
+
+        <strong>${escapeHTML(formatMoney(earnings))}</strong>
 
       </div>
 
@@ -1873,22 +2732,262 @@ function renderRecords() {
 
 
 // ============================================
-// 16. SEARCH
+// 22. SEARCH
 // ============================================
 
 searchInput.addEventListener("input", renderRecords);
 
 
 // ============================================
-// 17. INITIALIZE
+// 23. SAVE VEHICLE RECORD
 // ============================================
+
+recordForm.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  if (isSaving) return;
+
+  hideMessage();
+
+
+  // Read form.
+
+  const plate = plateInput.value.trim().toUpperCase();
+
+  const brand = brandInput.value.trim();
+
+  const color = colorInput.value.trim();
+
+  const service = serviceInput.value;
+
+  const worker = workerInput.value;
+
+  const photo = selectedPhoto;
+
+
+  // Validate form.
+
+  if (
+    !plate ||
+    !brand ||
+    !color ||
+    !service ||
+    !worker
+  ) {
+
+    showTranslatedMessage("missingFields");
+
+    return;
+
+  }
+
+
+  const photoError = !photo
+    ? "noPhoto"
+    : photo.size > 10 * 1024 * 1024
+      ? "photoTooLarge"
+      : !photo.type?.startsWith("image/")
+        ? "invalidPhoto"
+        : null;
+
+
+  if (photoError) {
+
+    showTranslatedMessage(photoError);
+
+    return;
+
+  }
+
+
+  isSaving = true;
+
+  saveButton.disabled = true;
+
+  saveButton.textContent = t("saving");
+
+  progressBox.classList.remove("hidden");
+
+  progressFill.style.width = "5%";
+
+  progressPercent.textContent = "5%";
+
+  progressLabel.textContent = t("preparing");
+
+
+  try {
+
+    // STEP 1: Calculate income.
+    const estimatedEarnings = calculateEarnings(
+      service,
+      worker
+    );
+
+
+    // STEP 2: Compress photo.
+    const compressed = await compressImage(photo);
+
+
+    progressFill.style.width = "65%";
+
+    progressPercent.textContent = "65%";
+
+    progressLabel.textContent = t("savingDatabase");
+
+
+    // STEP 3: Prepare Firestore document.
+    const recordData = {
+
+      plate,
+
+      brand,
+
+      color,
+
+      service,
+
+      worker,
+
+      // Image stored directly in Firestore.
+      photoData: compressed.dataURL,
+
+      imageWidth: compressed.width,
+
+      imageHeight: compressed.height,
+
+      imageSize: compressed.size,
+
+      // Saved earnings estimate.
+      estimatedEarnings,
+
+      currency: "IDR",
+
+      createdAt: serverTimestamp(),
+
+      createdAtClient: Date.now()
+
+    };
+
+
+    // STEP 4: Save.
+    const documentReference = await addDoc(
+      collection(db, "car_records"),
+      recordData
+    );
+
+
+    // STEP 5: Success.
+    progressFill.style.width = "100%";
+
+    progressPercent.textContent = "100%";
+
+    progressLabel.textContent = t("successProgress");
+
+
+    recordForm.reset();
+
+    clearPhoto();
+
+    updateEarningsPreview();
+
+    showMessage(
+      `${message("savedWithId")}${documentReference.id}`,
+      "success"
+    );
+
+    showToast(message("savingSuccess"));
+
+    console.log(
+      "VEHICLE SAVED:",
+      documentReference.id,
+      recordData
+    );
+
+
+  } catch (error) {
+
+    console.error("SAVE ERROR:", error);
+
+    let errorText;
+    let errorKey = "";
+
+    if (error.message === "PHOTO_READ") {
+
+      errorKey = "photoReadError";
+      errorText = message(errorKey);
+
+    } else if (error.message === "PHOTO_COMPRESS") {
+
+      errorKey = "photoCompressError";
+      errorText = message(errorKey);
+
+    } else if (error.message === "CANVAS") {
+
+      errorKey = "canvasError";
+      errorText = message(errorKey);
+
+    } else if (error.message === "PHOTO_TOO_BIG") {
+
+      errorKey = "photoTooBigForDatabase";
+      errorText = message(errorKey);
+
+    } else if (error.code) {
+
+      const info = explainError(error);
+
+      errorText = `${info.text} (${info.code})`;
+      errorKey = info.key;
+
+    } else {
+
+      errorKey = "genericError";
+      errorText = message(errorKey);
+
+    }
+
+
+    showMessage(errorText, "error", errorKey);
+
+    showToast(errorText);
+
+
+  } finally {
+
+    isSaving = false;
+
+    saveButton.disabled = false;
+
+    saveButton.textContent = t("save");
+
+    setTimeout(() => {
+
+      progressBox.classList.add("hidden");
+
+      progressFill.style.width = "0%";
+
+    }, 1600);
+
+  }
+
+});
+
+
+// ============================================
+// 24. INITIALIZE APPLICATION
+// ============================================
+
+applyLanguage();
 
 startRealtimeListener();
 
 console.log("CAR RECORD READY");
-console.log("Firebase project:", firebaseConfig.projectId);
+console.log("Firebase Project:", firebaseConfig.projectId);
 console.log("Collection: car_records");
-console.log("Image storage: Cloud Firestore");
+console.log("Language:", currentLanguage);
+console.log("Camera: enabled");
+console.log("Gallery: enabled");
+console.log("Estimated earnings: enabled");
 
 </script>
 
