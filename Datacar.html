@@ -3,991 +3,884 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#f5f6f8">
-<title>Car Record — Vehicle Management</title>
+<title>Car Record</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #f5f6f8;
-  --surface: #fff;
-  --text: #17191d;
-  --muted: #858b96;
-  --line: #e9ebef;
-  --dark: #17191d;
-  --accent: #315efb;
-  --radius: 22px;
-  --shadow: 0 8px 28px rgba(20,25,35,.045);
+  --bg:#f5f6f8;
+  --white:#fff;
+  --text:#181a1f;
+  --muted:#9298a2;
+  --line:#e9ebef;
+  --dark:#202227;
+  --blue:#4169f5;
+  --shadow:0 8px 30px rgba(20,25,35,.045);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
 
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-.hidden { display: none !important; }
-
-/* LOGIN */
-
-.login-screen {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-
-.login-card {
-  width: 100%;
-  max-width: 390px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  padding: 32px 26px;
-  box-shadow: var(--shadow);
-}
-
-.brand-mark {
-  width: 48px;
-  height: 48px;
-  background: var(--dark);
-  color: white;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  font-weight: 800;
-  margin-bottom: 25px;
-}
-
-.login-card h1 {
-  font-size: 25px;
-  letter-spacing: -1px;
-  margin: 0 0 8px;
-}
-
-.login-card > p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 0 0 25px;
-}
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
 
 /* HEADER */
 
-.app-shell { min-height: 100vh; }
-
 .topbar {
-  height: 76px;
-  padding: 0 6%;
-  background: rgba(255,255,255,.88);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  height:74px;
+  padding:0 6%;
+  background:rgba(255,255,255,.9);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
-.topbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.mini-logo {
-  width: 37px;
-  height: 37px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--dark);
-  color: white;
-  font-weight: 800;
-  font-size: 15px;
+.logo {
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:var(--dark);
+  font-weight:800;
+  font-size:16px;
 }
 
-.brand-title {
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: -.4px;
+.brand-name { font-size:14px;font-weight:700; }
+.brand-sub { color:var(--muted);font-size:10px;margin-top:4px; }
+
+.live-label {
+  font-size:10px;
+  color:#858b95;
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
 
-.brand-subtitle {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.user-label {
-  font-size: 11px;
-  color: var(--muted);
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.logout-btn {
-  border: 1px solid var(--line);
-  background: white;
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #555c67;
+.live-dot {
+  width:7px;
+  height:7px;
+  background:#30ae78;
+  border-radius:50%;
 }
 
 /* MAIN */
 
 .main {
-  width: min(1100px, 90%);
-  margin: 0 auto;
-  padding: 42px 0 80px;
+  width:min(1100px,90%);
+  margin:auto;
+  padding:40px 0 70px;
 }
-
-.welcome { margin-bottom: 28px; }
 
 .eyebrow {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:var(--muted);
+  margin-bottom:12px;
 }
 
+.welcome { margin-bottom:28px; }
+
 .welcome h1 {
-  font-size: clamp(27px, 4vw, 37px);
-  letter-spacing: -1.8px;
-  margin: 0;
-  line-height: 1.15;
+  margin:0;
+  font-size:clamp(28px,4vw,38px);
+  letter-spacing:-1.8px;
 }
 
 .welcome p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 11px 0 0;
-  line-height: 1.7;
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
 }
 
-/* STATISTICS */
+/* STATS */
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-bottom: 36px;
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:35px;
 }
 
-.stat-card {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 20px 22px;
-  border-radius: 19px;
-  box-shadow: var(--shadow);
+.stat {
+  background:white;
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:19px;
+  box-shadow:var(--shadow);
 }
 
 .stat-label {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 13px;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:12px;
 }
 
-.stat-number {
-  font-size: 29px;
-  font-weight: 700;
-  letter-spacing: -1.3px;
+.stat-value {
+  font-size:29px;
+  font-weight:700;
+  letter-spacing:-1.2px;
 }
 
 .stat-caption {
-  color: #a1a6ae;
-  font-size: 10px;
-  margin-top: 6px;
+  color:#a3a8b0;
+  font-size:9px;
+  margin-top:6px;
 }
 
 /* CONTENT */
 
-.content-grid {
-  display: grid;
-  grid-template-columns: 370px minmax(0,1fr);
-  align-items: start;
-  gap: 25px;
+.content {
+  display:grid;
+  grid-template-columns:365px minmax(0,1fr);
+  gap:25px;
+  align-items:start;
 }
 
 .section-title {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -.5px;
-  margin: 0 0 7px;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.5px;
+  margin:0 0 7px;
 }
 
-.section-description {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin: 0 0 20px;
+.section-desc {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:0 0 20px;
 }
+
+/* FORM */
 
 .form-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:23px;
+  box-shadow:var(--shadow);
 }
 
-.field { margin-bottom: 18px; }
+.field { margin-bottom:17px; }
 
 .field label {
-  display: block;
-  color: #535a65;
-  font-weight: 600;
-  font-size: 11px;
-  margin-bottom: 9px;
+  display:block;
+  color:#515762;
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:9px;
 }
 
-.field input, .field select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 48px;
-  border-radius: 13px;
-  border: 1px solid var(--line);
-  background: #fafbfc;
-  padding: 0 14px;
-  font-size: 12px;
-  color: var(--text);
-  outline: none;
-  transition: .2s;
+.field input,.field select {
+  appearance:none;
+  -webkit-appearance:none;
+  height:48px;
+  width:100%;
+  border:1px solid var(--line);
+  outline:none;
+  border-radius:13px;
+  padding:0 14px;
+  font-size:12px;
+  color:var(--text);
+  background:#fafbfc;
+  transition:.2s;
 }
 
-.field input:focus, .field select:focus {
-  border-color: #aebdff;
-  background: white;
-  box-shadow: 0 0 0 3px rgba(49,94,251,.07);
+.field input:focus,.field select:focus {
+  background:white;
+  border-color:#b3c1fa;
+  box-shadow:0 0 0 3px rgba(65,105,245,.07);
 }
 
-.field input::placeholder { color: #b0b5bd; }
+.field input::placeholder { color:#b1b6be; }
 
-.select-wrap { position: relative; }
+.select-wrap { position:relative; }
 
 .select-wrap::after {
-  content: "⌄";
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  pointer-events: none;
-  color: #8b919b;
-  font-size: 17px;
+  content:"⌄";
+  position:absolute;
+  pointer-events:none;
+  right:14px;
+  top:11px;
+  font-size:17px;
+  color:#858b96;
 }
 
-/* UPLOAD */
+/* PHOTO */
 
 .upload-box {
-  border: 1.5px dashed #d7dbe2;
-  border-radius: 17px;
-  padding: 23px 15px;
-  text-align: center;
-  background: #fafbfc;
-  display: block;
-  cursor: pointer;
-  transition: .2s;
+  display:block;
+  text-align:center;
+  background:#fafbfc;
+  border:1.5px dashed #d7dbe2;
+  border-radius:16px;
+  padding:23px 12px;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.upload-box:hover {
-  border-color: #aab8fb;
-  background: #f7f8ff;
-}
+.upload-box:active { background:#f2f4f8; }
 
 .upload-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: white;
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  margin: 0 auto 12px;
-  font-size: 19px;
+  height:43px;
+  width:43px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  font-size:20px;
 }
 
-.upload-title {
-  font-size: 12px;
-  font-weight: 600;
-}
+.upload-title { font-size:12px;font-weight:600; }
 
-.upload-caption {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 6px;
+.upload-sub {
+  color:var(--muted);
+  font-size:9px;
+  margin-top:7px;
+  line-height:1.5;
 }
 
 .photo-preview {
-  margin-top: 13px;
-  position: relative;
-  border-radius: 15px;
-  overflow: hidden;
-  background: #f1f2f4;
+  position:relative;
+  margin-top:13px;
+  border-radius:15px;
+  overflow:hidden;
+  background:#eee;
 }
 
 .photo-preview img {
-  width: 100%;
-  display: block;
-  max-height: 210px;
-  object-fit: cover;
+  display:block;
+  width:100%;
+  max-height:230px;
+  object-fit:cover;
 }
 
 .remove-photo {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  border: none;
-  background: rgba(0,0,0,.72);
-  color: white;
-  border-radius: 9px;
-  padding: 8px 11px;
-  font-size: 10px;
-  font-weight: 600;
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:rgba(0,0,0,.75);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:10px;
 }
 
 /* BUTTON */
 
 .save-btn {
-  width: 100%;
-  height: 50px;
-  border: none;
-  border-radius: 14px;
-  background: var(--dark);
-  color: white;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .2s;
-  margin-top: 4px;
+  height:51px;
+  width:100%;
+  border:0;
+  border-radius:14px;
+  background:var(--dark);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  margin-top:5px;
+  transition:.2s;
 }
 
-.save-btn:hover { background: #30343a; }
+.save-btn:active { transform:scale(.99); }
 
 .save-btn:disabled {
-  opacity: .55;
-  cursor: wait;
+  opacity:.55;
+  cursor:wait;
 }
 
 /* PROGRESS */
 
-.upload-progress { margin-top: 15px; }
+.progress-box { margin-top:16px; }
 
 .progress-info {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
-  margin-bottom: 8px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:9px;
 }
 
 .progress-track {
-  height: 5px;
-  background: #edf0f4;
-  border-radius: 10px;
-  overflow: hidden;
+  background:#edf0f4;
+  height:5px;
+  border-radius:10px;
+  overflow:hidden;
 }
 
 .progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  transition: width .2s;
+  width:0;
+  height:100%;
+  background:var(--blue);
+  transition:width .2s;
 }
+
+.form-message {
+  padding:12px;
+  border-radius:11px;
+  margin-top:13px;
+  font-size:10px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.form-message.error { background:#fff1f0;color:#b33a32; }
+.form-message.success { background:#eff9f3;color:#26794f; }
 
 /* RECORDS */
 
-.records-section { min-width: 0; }
+.records-section { min-width:0; }
 
 .records-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 19px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:19px;
 }
 
-.search-input {
-  height: 42px;
-  width: 200px;
-  max-width: 55%;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  outline: none;
-  background: white;
-  font-size: 11px;
+.search {
+  height:43px;
+  width:205px;
+  max-width:55%;
+  background:white;
+  border:1px solid var(--line);
+  outline:none;
+  border-radius:12px;
+  padding:0 13px;
+  font-size:11px;
 }
 
-.search-input:focus { border-color: #b5c2fa; }
+.search:focus { border-color:#b5c2fa; }
 
-.records-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 17px;
+.records {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
 }
 
-.record-card {
-  min-width: 0;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform .2s, box-shadow .2s;
+/* VEHICLE CARD */
+
+.vehicle {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:19px;
+  overflow:hidden;
+  background:white;
+  box-shadow:var(--shadow);
+  transition:.2s;
 }
 
-.record-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 13px 35px rgba(20,25,35,.08);
+.vehicle:active { transform:scale(.99); }
+
+.vehicle-image {
+  height:185px;
+  background:#eceef1;
+  overflow:hidden;
 }
 
-.record-image {
-  height: 180px;
-  background: #ebedf0;
-  overflow: hidden;
+.vehicle-image img {
+  height:100%;
+  width:100%;
+  display:block;
+  object-fit:cover;
 }
 
-.record-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.image-fallback {
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  font-size:11px;
 }
 
-.record-image-placeholder {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  color: #a0a5ad;
-  font-size: 12px;
+.vehicle-body { padding:17px; }
+
+.vehicle-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:14px;
 }
 
-.record-content { padding: 17px; }
-
-.record-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 14px;
+.vehicle-name {
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.4px;
+  margin:0;
+  overflow-wrap:anywhere;
 }
 
-.record-brand {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -.5px;
-  margin: 0;
-  overflow-wrap: anywhere;
+.vehicle-plate {
+  color:#898f99;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.7px;
+  margin-top:6px;
 }
 
-.record-plate {
-  font-size: 11px;
-  color: #8b919b;
-  margin-top: 5px;
-  font-weight: 600;
-  letter-spacing: .7px;
-}
-
-.service-tag {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  background: #f1f3f6;
-  color: #525964;
-  border-radius: 8px;
-  padding: 7px 8px;
-  font-size: 9px;
-  font-weight: 700;
+.tag {
+  white-space:nowrap;
+  padding:7px 8px;
+  background:#f1f3f6;
+  color:#515762;
+  border-radius:8px;
+  font-size:8px;
+  font-weight:700;
 }
 
 .detail-list {
-  border-top: 1px solid #f0f1f3;
-  padding-top: 12px;
-  display: grid;
-  gap: 11px;
+  border-top:1px solid #f0f1f3;
+  padding-top:13px;
+  display:grid;
+  gap:12px;
 }
 
-.detail-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 10px;
+.detail {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:10px;
 }
 
-.detail-row span { color: #9298a1; }
+.detail span { color:#9298a1; }
 
-.detail-row strong {
-  color: #343941;
-  font-weight: 600;
-  text-align: right;
+.detail strong {
+  color:#343941;
+  font-weight:600;
+  text-align:right;
+  overflow-wrap:anywhere;
 }
 
-.record-footer {
-  border-top: 1px solid #f0f1f3;
-  margin-top: 14px;
-  padding-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+.vehicle-footer {
+  border-top:1px solid #f0f1f3;
+  padding-top:12px;
+  margin-top:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
 }
 
-.record-date {
-  font-size: 9px;
-  color: #9298a1;
-  line-height: 1.6;
+.date {
+  color:#9298a1;
+  font-size:9px;
+  line-height:1.6;
 }
 
-.record-time {
-  color: #555c66;
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
+.time {
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
 }
 
 /* EMPTY */
 
-.empty-state {
-  min-height: 200px;
-  padding: 30px;
-  border: 1px dashed #dfe2e7;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  color: var(--muted);
-  background: rgba(255,255,255,.55);
-  grid-column: 1 / -1;
+.empty {
+  min-height:190px;
+  border:1px dashed #dfe2e7;
+  background:rgba(255,255,255,.65);
+  border-radius:19px;
+  padding:30px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
 }
 
 .empty-icon {
-  font-size: 27px;
-  margin-bottom: 10px;
-  opacity: .65;
+  font-size:27px;
+  margin-bottom:11px;
 }
 
-.empty-state strong {
-  display: block;
-  color: #505762;
-  font-size: 12px;
-  margin-bottom: 7px;
+.empty strong {
+  display:block;
+  color:#505762;
+  font-size:12px;
+  margin-bottom:8px;
 }
 
-.empty-state p {
-  font-size: 10px;
-  line-height: 1.6;
-  margin: 0;
+.empty p {
+  font-size:10px;
+  line-height:1.6;
+  margin:0;
+  overflow-wrap:anywhere;
 }
 
-.loading-label {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  padding: 30px 10px;
-  grid-column: 1 / -1;
+.loading {
+  grid-column:1/-1;
+  padding:35px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
 }
 
-/* TOAST */
+/* FOOTER */
+
+.footer {
+  text-align:center;
+  color:#a6abb3;
+  font-size:10px;
+  margin-top:45px;
+}
 
 .toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translate(-50%,20px);
-  background: #202329;
-  color: white;
-  padding: 13px 19px;
-  border-radius: 13px;
-  font-size: 11px;
-  font-weight: 500;
-  box-shadow: 0 8px 30px rgba(0,0,0,.15);
-  opacity: 0;
-  pointer-events: none;
-  transition: .25s;
-  z-index: 100;
-  width: max-content;
-  max-width: calc(100% - 35px);
-  text-align: center;
+  position:fixed;
+  z-index:100;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  width:max-content;
+  max-width:calc(100% - 35px);
+  padding:14px 18px;
+  color:white;
+  background:#202329;
+  border-radius:13px;
+  font-size:11px;
+  line-height:1.5;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  box-shadow:0 8px 30px rgba(0,0,0,.15);
 }
 
 .toast.show {
-  opacity: 1;
-  transform: translate(-50%,0);
-}
-
-.footer-note {
-  text-align: center;
-  color: #a6abb3;
-  font-size: 10px;
-  margin-top: 45px;
+  opacity:1;
+  transform:translate(-50%,0);
 }
 
 /* RESPONSIVE */
 
-@media (max-width:850px) {
-  .content-grid { grid-template-columns: 1fr; }
-  .form-card { max-width: none; }
-  .records-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media(max-width:850px) {
+  .content { grid-template-columns:1fr; }
+  .records { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
-@media (max-width:560px) {
-  .topbar { height: 66px; padding: 0 5%; }
-  .main { width: 90%; padding-top: 30px; }
-  .user-label { display: none; }
+@media(max-width:560px) {
+  .topbar { height:72px;padding:0 5%; }
+  .main { width:90%;padding-top:30px; }
+  .stats { gap:9px; }
 
-  .stats-grid { gap: 9px; }
-
-  .stat-card {
-    padding: 15px 12px;
-    border-radius: 15px;
+  .stat {
+    padding:14px 11px;
+    border-radius:15px;
   }
 
-  .stat-label { font-size: 9px; line-height: 1.4; }
-  .stat-number { font-size: 23px; }
-  .stat-caption { font-size: 8px; }
+  .stat-label { font-size:9px;line-height:1.5; }
+  .stat-value { font-size:23px; }
+  .stat-caption { font-size:8px; }
 
-  .records-grid { grid-template-columns: 1fr; }
-  .record-image { height: 215px; }
-  .form-card { padding: 19px; }
+  .form-card { padding:19px; }
 
   .records-header {
-    align-items: flex-start;
-    flex-direction: column;
+    flex-direction:column;
+    align-items:stretch;
   }
 
-  .search-input {
-    width: 100%;
-    max-width: none;
-  }
-
-  .welcome h1 { font-size: 29px; }
+  .search { max-width:100%;width:100%; }
+  .records { grid-template-columns:1fr; }
+  .vehicle-image { height:220px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<section id="loginScreen" class="login-screen">
-  <div class="login-card">
+<header class="topbar">
 
-    <div class="brand-mark">CR</div>
+  <div class="brand">
+    <div class="logo">CR</div>
 
-    <h1>Car Record.</h1>
-
-    <p>
-      Sistem pencatatan kendaraan dan pengerjaan carwash.
-      Login menggunakan akun admin.
-    </p>
-
-    <form id="loginForm">
-
-      <div class="field">
-        <label for="loginEmail">Email Admin</label>
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="email@example.com"
-          autocomplete="username"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Masukkan password"
-          autocomplete="current-password"
-          required
-        >
-      </div>
-
-      <button type="submit" class="save-btn" id="loginButton">
-        Masuk ke Dashboard
-      </button>
-
-    </form>
+    <div>
+      <div class="brand-name">Car Record</div>
+      <div class="brand-sub">Vehicle Service Management</div>
+    </div>
   </div>
-</section>
+
+  <div class="live-label">
+    <span class="live-dot"></span>
+    Online Database
+  </div>
+
+</header>
 
 
-<!-- APPLICATION -->
-<div id="appShell" class="app-shell hidden">
+<main class="main">
 
-  <header class="topbar">
+  <section class="welcome">
+    <div class="eyebrow">VEHICLE MANAGEMENT / WORKSPACE</div>
+    <h1>Vehicle Records.</h1>
+    <p>
+      Dokumentasikan setiap kendaraan yang kamu kerjakan.
+      Semua data disimpan secara online.
+    </p>
+  </section>
 
-    <div class="topbar-brand">
-      <div class="mini-logo">CR</div>
 
-      <div>
-        <div class="brand-title">Car Record</div>
-        <div class="brand-subtitle">Vehicle Service Management</div>
-      </div>
+  <!-- STATISTICS -->
+
+  <section class="stats">
+
+    <div class="stat">
+      <div class="stat-label">Total Kendaraan</div>
+      <div class="stat-value" id="totalCount">0</div>
+      <div class="stat-caption">Seluruh data tercatat</div>
     </div>
 
-    <div class="topbar-right">
-      <span class="user-label" id="currentUserEmail"></span>
-      <button class="logout-btn" id="logoutButton">Keluar</button>
+    <div class="stat">
+      <div class="stat-label">Pekerjaan Hari Ini</div>
+      <div class="stat-value" id="todayCount">0</div>
+      <div class="stat-caption">Waktu Jakarta</div>
     </div>
 
-  </header>
+    <div class="stat">
+      <div class="stat-label">Premium Carwash</div>
+      <div class="stat-value" id="premiumCount">0</div>
+      <div class="stat-caption">Total layanan premium</div>
+    </div>
+
+  </section>
 
 
-  <main class="main">
+  <section class="content">
 
-    <section class="welcome">
-      <div class="eyebrow">WORKSPACE / VEHICLE MANAGEMENT</div>
-      <h1>Vehicle Records.</h1>
-      <p>
-        Catat setiap kendaraan yang kamu kerjakan.
-        Semua dokumentasi tersimpan secara online.
+    <!-- INPUT FORM -->
+
+    <div class="form-section">
+
+      <h2 class="section-title">Tambah Kendaraan</h2>
+
+      <p class="section-desc">
+        Masukkan informasi kendaraan dan dokumentasikan fotonya.
       </p>
-    </section>
 
+      <form id="recordForm" class="form-card">
 
-    <!-- STATISTICS -->
-    <section class="stats-grid">
-
-      <div class="stat-card">
-        <div class="stat-label">Total Kendaraan</div>
-        <div class="stat-number" id="totalCount">0</div>
-        <div class="stat-caption">Seluruh data tercatat</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Pekerjaan Hari Ini</div>
-        <div class="stat-number" id="todayCount">0</div>
-        <div class="stat-caption">Waktu Jakarta</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Premium Carwash</div>
-        <div class="stat-number" id="premiumCount">0</div>
-        <div class="stat-caption">Total layanan premium</div>
-      </div>
-
-    </section>
-
-
-    <section class="content-grid">
-
-      <!-- ADD VEHICLE -->
-      <div class="form-section">
-
-        <h2 class="section-title">Tambah Kendaraan</h2>
-
-        <p class="section-description">
-          Masukkan detail kendaraan dan dokumentasi foto.
-        </p>
-
-        <form id="recordForm" class="form-card">
-
-          <div class="field">
-            <label for="plate">Nomor Plat Kendaraan</label>
-            <input
-              type="text"
-              id="plate"
-              placeholder="Contoh: B 1234 ABC"
-              autocomplete="off"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="brand">Merek / Model Mobil</label>
-            <input
-              type="text"
-              id="brand"
-              placeholder="Contoh: Toyota Alphard"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="color">Warna Kendaraan</label>
-            <input
-              type="text"
-              id="color"
-              placeholder="Contoh: Black / White / Silver"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="service">Jenis Pengerjaan</label>
-            <div class="select-wrap">
-              <select id="service" required>
-                <option value="">Pilih jenis pengerjaan</option>
-                <option value="Premium Carwash">Premium Carwash</option>
-                <option value="Reguler Carwash">Reguler Carwash</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="worker">Dikerjakan Oleh</label>
-            <div class="select-wrap">
-              <select id="worker" required>
-                <option value="">Pilih pengerjaan</option>
-                <option value="Jaka">Jaka</option>
-                <option value="Berdua">Berdua</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Foto Kendaraan</label>
-
-            <label for="photoInput" class="upload-box">
-              <div class="upload-icon">↥</div>
-              <div class="upload-title">Upload foto kendaraan</div>
-              <div class="upload-caption">
-                JPG, PNG, WEBP · Maksimal 10 MB
-              </div>
-            </label>
-
-            <input
-              type="file"
-              id="photoInput"
-              accept="image/*"
-              style="display:none"
-            >
-
-            <div id="photoPreview" class="photo-preview hidden">
-              <img id="previewImage" alt="Preview kendaraan">
-              <button
-                type="button"
-                class="remove-photo"
-                id="removePhoto"
-              >
-                Hapus foto
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="save-btn" id="saveButton">
-            Simpan Data Kendaraan
-          </button>
-
-          <div id="uploadProgress" class="upload-progress hidden">
-            <div class="progress-info">
-              <span id="progressLabel">Mengunggah foto...</span>
-              <strong id="progressPercent">0%</strong>
-            </div>
-
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-          </div>
-
-        </form>
-      </div>
-
-
-      <!-- RECORD LIST -->
-      <div class="records-section">
-
-        <div class="records-header">
-          <div>
-            <h2 class="section-title">Riwayat Kendaraan</h2>
-            <p class="section-description" style="margin-bottom:0">
-              Dokumentasi seluruh kendaraan yang sudah dikerjakan.
-            </p>
-          </div>
-
+        <div class="field">
+          <label for="plate">Nomor Plat Kendaraan</label>
           <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Cari kendaraan..."
+            id="plate"
+            type="text"
+            placeholder="Contoh: B 1234 ABC"
+            autocomplete="off"
+            maxlength="20"
+            required
           >
         </div>
 
-        <div id="recordsGrid" class="records-grid">
-          <div class="loading-label">
-            Menghubungkan ke database...
+        <div class="field">
+          <label for="brand">Merek / Model Mobil</label>
+          <input
+            id="brand"
+            type="text"
+            placeholder="Contoh: Toyota Alphard"
+            maxlength="80"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="color">Warna Kendaraan</label>
+          <input
+            id="color"
+            type="text"
+            placeholder="Contoh: Black / White / Silver"
+            maxlength="50"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="service">Jenis Pengerjaan</label>
+          <div class="select-wrap">
+            <select id="service" required>
+              <option value="">Pilih jenis pengerjaan</option>
+              <option value="Premium Carwash">Premium Carwash</option>
+              <option value="Reguler Carwash">Reguler Carwash</option>
+            </select>
           </div>
         </div>
 
-        <div id="emptyState" class="empty-state hidden">
-          <div>
-            <div class="empty-icon">▤</div>
-            <strong id="emptyTitle">Belum ada kendaraan</strong>
-            <p id="emptyDescription">
-              Data kendaraan yang kamu simpan akan muncul di sini.
-            </p>
+        <div class="field">
+          <label for="worker">Dikerjakan Oleh</label>
+          <div class="select-wrap">
+            <select id="worker" required>
+              <option value="">Pilih pengerjaan</option>
+              <option value="Jaka">Jaka</option>
+              <option value="Berdua">Berdua</option>
+            </select>
           </div>
         </div>
+
+        <div class="field">
+
+          <label>Foto Kendaraan</label>
+
+          <label for="photoInput" class="upload-box">
+            <div class="upload-icon">↥</div>
+
+            <div class="upload-title">
+              Pilih Foto Kendaraan
+            </div>
+
+            <div class="upload-sub">
+              Ambil dari kamera atau galeri HP<br>
+              JPG, PNG, WEBP · Maksimal 10 MB
+            </div>
+          </label>
+
+          <input
+            id="photoInput"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            style="display:none"
+          >
+
+          <div id="photoPreview" class="photo-preview hidden">
+            <img id="previewImage" alt="Foto kendaraan">
+
+            <button
+              type="button"
+              class="remove-photo"
+              id="removePhoto"
+            >
+              Hapus Foto
+            </button>
+          </div>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="save-btn"
+          id="saveButton"
+        >
+          Simpan Data Kendaraan
+        </button>
+
+
+        <div id="progressBox" class="progress-box hidden">
+
+          <div class="progress-info">
+            <span id="progressLabel">Menyiapkan foto...</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+        </div>
+
+        <div id="formMessage" class="form-message hidden"></div>
+
+      </form>
+
+    </div>
+
+
+    <!-- VEHICLE RECORDS -->
+
+    <div class="records-section">
+
+      <div class="records-header">
+
+        <div>
+          <h2 class="section-title">Riwayat Kendaraan</h2>
+
+          <p class="section-desc" style="margin-bottom:0">
+            Dokumentasi seluruh kendaraan yang sudah dikerjakan.
+          </p>
+        </div>
+
+        <input
+          id="searchInput"
+          class="search"
+          type="search"
+          placeholder="Cari plat / merek mobil..."
+        >
 
       </div>
 
-    </section>
 
-    <div class="footer-note">
-      CAR RECORD · VEHICLE SERVICE MANAGEMENT
+      <div id="recordsGrid" class="records">
+        <div class="loading">
+          Menghubungkan ke database...
+        </div>
+      </div>
+
+
+      <div id="emptyState" class="empty hidden">
+        <div>
+          <div class="empty-icon">▤</div>
+
+          <strong id="emptyTitle">
+            Belum ada kendaraan
+          </strong>
+
+          <p id="emptyDescription">
+            Data yang kamu simpan akan muncul di sini.
+          </p>
+        </div>
+      </div>
+
     </div>
 
-  </main>
-</div>
+  </section>
+
+
+  <div class="footer">
+    CAR RECORD · VEHICLE SERVICE MANAGEMENT
+  </div>
+
+</main>
 
 <div id="toast" class="toast"></div>
 
 
-<!-- FIREBASE JAVASCRIPT -->
 <script type="module">
 
-// =============================================
-// 1. ADMIN UID WHITELIST
-// =============================================
-
-const ADMIN_UIDS = ["8z9b0u1LYfTVM0sCP7qHXbYHvGi1"];
-
-function isAdmin(user) {
-  return !!user && ADMIN_UIDS.includes(user.uid);
-}
-
-
-// =============================================
-// 2. FIREBASE SDK
-// =============================================
+// ============================================
+// 1. FIREBASE SDK
+// ============================================
 
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from
-  "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
   getFirestore,
@@ -1000,19 +893,10 @@ import {
 } from
   "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-import {
-  getStorage,
-  ref,
-  uploadBytesResumable,
-  getDownloadURL,
-  deleteObject
-} from
-  "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
-
-// =============================================
-// 3. FIREBASE CONFIG
-// =============================================
+// ============================================
+// 2. FIREBASE CONFIGURATION
+// ============================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyA3KhNSK0AaKYvXuZE9hi0ZRN9Ysmh9aXc",
@@ -1024,26 +908,15 @@ const firebaseConfig = {
   measurementId: "G-TS0YB9NYW8"
 };
 
+
+// Initialize Firebase.
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
 
-// =============================================
-// 4. ELEMENT REFERENCES
-// =============================================
-
-const loginScreen = document.getElementById("loginScreen");
-const appShell = document.getElementById("appShell");
-
-const loginForm = document.getElementById("loginForm");
-const loginEmail = document.getElementById("loginEmail");
-const loginPassword = document.getElementById("loginPassword");
-const loginButton = document.getElementById("loginButton");
-
-const logoutButton = document.getElementById("logoutButton");
-const currentUserEmail = document.getElementById("currentUserEmail");
+// ============================================
+// 3. ELEMENT REFERENCES
+// ============================================
 
 const recordForm = document.getElementById("recordForm");
 
@@ -1060,10 +933,12 @@ const removePhoto = document.getElementById("removePhoto");
 
 const saveButton = document.getElementById("saveButton");
 
-const uploadProgress = document.getElementById("uploadProgress");
+const progressBox = document.getElementById("progressBox");
 const progressFill = document.getElementById("progressFill");
 const progressPercent = document.getElementById("progressPercent");
 const progressLabel = document.getElementById("progressLabel");
+
+const formMessage = document.getElementById("formMessage");
 
 const recordsGrid = document.getElementById("recordsGrid");
 const searchInput = document.getElementById("searchInput");
@@ -1079,21 +954,23 @@ const premiumCount = document.getElementById("premiumCount");
 const toastElement = document.getElementById("toast");
 
 
-// =============================================
-// 5. STATE
-// =============================================
+// ============================================
+// 4. APPLICATION STATE
+// ============================================
 
 let allRecords = [];
 let unsubscribeRecords = null;
 let previewURL = null;
 let toastTimer = null;
+let isSaving = false;
 
 
-// =============================================
-// 6. TOAST NOTIFICATION
-// =============================================
+// ============================================
+// 5. NOTIFICATIONS
+// ============================================
 
 function showToast(message) {
+
   toastElement.textContent = message;
   toastElement.classList.add("show");
 
@@ -1101,180 +978,96 @@ function showToast(message) {
 
   toastTimer = setTimeout(() => {
     toastElement.classList.remove("show");
-  }, 3200);
+  }, 4000);
+
 }
 
 
-// =============================================
-// 7. ERROR HANDLING
-// =============================================
+function showMessage(message, type = "success") {
 
-function friendlyError(error) {
+  formMessage.textContent = message;
+  formMessage.className = `form-message ${type}`;
+  formMessage.classList.remove("hidden");
+
+}
+
+
+function hideMessage() {
+
+  formMessage.textContent = "";
+  formMessage.classList.add("hidden");
+
+}
+
+
+// ============================================
+// 6. ERROR HANDLING
+// ============================================
+
+function explainError(error) {
+
   const code = error?.code || "";
+  const message = error?.message || "";
 
-  const messages = {
-    "auth/invalid-credential":
-      "Email atau password tidak sesuai.",
+  console.error("FIREBASE ERROR:", {
+    code,
+    message,
+    error
+  });
 
-    "auth/user-not-found":
-      "Akun tidak ditemukan.",
-
-    "auth/wrong-password":
-      "Password yang dimasukkan salah.",
-
-    "auth/too-many-requests":
-      "Terlalu banyak percobaan login. Coba lagi nanti.",
-
-    "auth/network-request-failed":
-      "Koneksi internet bermasalah.",
-
-    "storage/unauthorized":
-      "Firebase Storage menolak upload berdasarkan Rules yang aktif.",
-
-    "storage/bucket-not-found":
-      "Firebase Storage bucket tidak ditemukan.",
-
-    "storage/quota-exceeded":
-      "Kuota penyimpanan sudah terlampaui.",
+  const errors = {
 
     "permission-denied":
-      "Firestore menolak akses berdasarkan Rules yang aktif.",
+      "Firestore menolak akses. Pastikan Rules car_records sudah dipublikasikan.",
 
     "unavailable":
-      "Database sedang tidak tersedia. Coba lagi."
+      "Database tidak tersedia. Periksa koneksi internet.",
+
+    "invalid-argument":
+      "Data yang dikirim tidak valid.",
+
+    "resource-exhausted":
+      "Kuota Firestore sudah tercapai.",
+
+    "failed-precondition":
+      "Firestore belum siap. Periksa konfigurasi database.",
+
+    "deadline-exceeded":
+      "Koneksi ke Firebase terlalu lama. Coba lagi."
+
   };
 
-  return messages[code] || error?.message || "Terjadi kesalahan.";
+  return `${errors[code] || message || "Terjadi kesalahan."} [${code || "unknown"}]`;
+
 }
 
 
-// =============================================
-// 8. AUTHENTICATION & UID VERIFICATION
-// =============================================
+// ============================================
+// 7. PHOTO VALIDATION
+// ============================================
 
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+function validatePhoto(file) {
 
-  const email = loginEmail.value.trim();
-  const password = loginPassword.value;
-
-  if (!email || !password) return;
-
-  loginButton.disabled = true;
-  loginButton.textContent = "Memverifikasi UID...";
-
-  try {
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    // UID diperiksa langsung setelah login.
-    if (!isAdmin(credential.user)) {
-      await signOut(auth);
-
-      showToast("AKSES DITOLAK — UID bukan admin.");
-
-      return;
-    }
-
-    showToast("Login admin berhasil.");
-
-  } catch (error) {
-    console.error("LOGIN ERROR:", error);
-    showToast(friendlyError(error));
-
-  } finally {
-    loginButton.disabled = false;
-    loginButton.textContent = "Masuk ke Dashboard";
-  }
-});
-
-
-// Monitor setiap perubahan status login.
-onAuthStateChanged(auth, async (user) => {
-
-  if (user && isAdmin(user)) {
-
-    loginScreen.classList.add("hidden");
-    appShell.classList.remove("hidden");
-
-    currentUserEmail.textContent =
-      user.email || "Admin";
-
-    startRealtimeListener();
-
-    return;
+  if (!file) {
+    return "Pilih foto kendaraan terlebih dahulu.";
   }
 
-  // Jika bukan UID admin, sesi langsung dikeluarkan.
-  if (user && !isAdmin(user)) {
-
-    loginScreen.classList.remove("hidden");
-    appShell.classList.add("hidden");
-
-    if (unsubscribeRecords) {
-      unsubscribeRecords();
-      unsubscribeRecords = null;
-    }
-
-    allRecords = [];
-
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error("UNAUTHORIZED SIGNOUT:", error);
-    }
-
-    showToast("Akses ditolak. UID tidak terdaftar.");
-
-    return;
+  if (!file.type || !file.type.startsWith("image/")) {
+    return "File harus berupa gambar.";
   }
 
-  // Belum login.
-  if (unsubscribeRecords) {
-    unsubscribeRecords();
-    unsubscribeRecords = null;
+  if (file.size > 10 * 1024 * 1024) {
+    return "Ukuran foto asli maksimal 10 MB.";
   }
 
-  allRecords = [];
+  return null;
 
-  loginScreen.classList.remove("hidden");
-  appShell.classList.add("hidden");
-
-});
-
-
-logoutButton.addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    showToast("Kamu sudah keluar.");
-  } catch (error) {
-    showToast(friendlyError(error));
-  }
-});
-
-
-// =============================================
-// 9. ADMIN CHECK UNTUK SEMUA OPERASI
-// =============================================
-
-function requireAdmin() {
-  const user = auth.currentUser;
-
-  if (!isAdmin(user)) {
-    showToast("Akses ditolak. UID admin diperlukan.");
-    return false;
-  }
-
-  return true;
 }
 
 
-// =============================================
-// 10. PHOTO PREVIEW
-// =============================================
+// ============================================
+// 8. IMAGE PREVIEW
+// ============================================
 
 photoInput.addEventListener("change", () => {
 
@@ -1282,14 +1075,10 @@ photoInput.addEventListener("change", () => {
 
   if (!file) return;
 
-  if (!file.type.startsWith("image/")) {
-    showToast("File harus berupa gambar.");
-    photoInput.value = "";
-    return;
-  }
+  const error = validatePhoto(file);
 
-  if (file.size > 10 * 1024 * 1024) {
-    showToast("Ukuran foto maksimal 10 MB.");
+  if (error) {
+    showToast(error);
     photoInput.value = "";
     return;
   }
@@ -1301,29 +1090,218 @@ photoInput.addEventListener("change", () => {
   previewURL = URL.createObjectURL(file);
 
   previewImage.src = previewURL;
+
   photoPreview.classList.remove("hidden");
+
+  hideMessage();
+
 });
 
 
-function clearPhotoPreview() {
+function clearPhoto() {
 
   if (previewURL) {
     URL.revokeObjectURL(previewURL);
     previewURL = null;
   }
 
-  previewImage.src = "";
+  previewImage.removeAttribute("src");
+
   photoPreview.classList.add("hidden");
+
   photoInput.value = "";
+
 }
 
 
-removePhoto.addEventListener("click", clearPhotoPreview);
+removePhoto.addEventListener("click", clearPhoto);
 
 
-// =============================================
-// 11. DATE & TIME
-// =============================================
+// ============================================
+// 9. IMAGE COMPRESSION
+// ============================================
+
+// Foto disimpan di Firestore, bukan Firebase Storage.
+// Target ukuran data URI maksimal 450 KB karakter.
+// Ini menjaga ukuran dokumen tetap jauh di bawah
+// batas Firestore sebesar 1 MiB.
+
+function loadImage(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(image);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error(
+        "Foto tidak bisa dibaca. Gunakan JPG atau PNG."
+      ));
+    };
+
+    image.src = url;
+
+  });
+
+}
+
+
+function canvasToBlob(canvas, quality) {
+
+  return new Promise((resolve, reject) => {
+
+    canvas.toBlob(
+      blob => {
+        if (blob) resolve(blob);
+        else reject(new Error("Gagal mengompres foto."));
+      },
+      "image/jpeg",
+      quality
+    );
+
+  });
+
+}
+
+
+function blobToDataURL(blob) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+
+    reader.onerror = () => reject(
+      new Error("Gagal membaca hasil foto.")
+    );
+
+    reader.readAsDataURL(blob);
+
+  });
+
+}
+
+
+async function compressImage(file) {
+
+  progressLabel.textContent = "Membuka foto...";
+
+  const image = await loadImage(file);
+
+  const originalWidth = image.naturalWidth || image.width;
+  const originalHeight = image.naturalHeight || image.height;
+
+  if (!originalWidth || !originalHeight) {
+    throw new Error("Dimensi foto tidak valid.");
+  }
+
+  const dimensions = [
+    1440,
+    1200,
+    1050,
+    900,
+    760,
+    650,
+    560
+  ];
+
+  const qualities = [
+    0.80,
+    0.70,
+    0.60,
+    0.50,
+    0.42
+  ];
+
+  const maxDataURLLength = 450 * 1024;
+
+  for (const maxDimension of dimensions) {
+
+    const scale = Math.min(
+      1,
+      maxDimension / Math.max(originalWidth, originalHeight)
+    );
+
+    const width = Math.max(
+      1,
+      Math.round(originalWidth * scale)
+    );
+
+    const height = Math.max(
+      1,
+      Math.round(originalHeight * scale)
+    );
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d", {
+      alpha: false
+    });
+
+    if (!context) {
+      throw new Error("Browser tidak mendukung pemrosesan foto.");
+    }
+
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, width, height);
+
+    context.drawImage(image, 0, 0, width, height);
+
+    for (const quality of qualities) {
+
+      progressLabel.textContent =
+        `Mengoptimalkan foto ${width} × ${height}...`;
+
+      const blob = await canvasToBlob(canvas, quality);
+
+      // Estimasi panjang base64 sebelum konversi.
+      const estimatedLength =
+        Math.ceil(blob.size / 3) * 4 + 30;
+
+      if (estimatedLength > maxDataURLLength) {
+        continue;
+      }
+
+      const dataURL = await blobToDataURL(blob);
+
+      if (
+        typeof dataURL === "string" &&
+        dataURL.length <= maxDataURLLength
+      ) {
+
+        return {
+          dataURL,
+          width,
+          height,
+          size: blob.size
+        };
+
+      }
+
+    }
+
+  }
+
+  throw new Error(
+    "Foto terlalu besar untuk disimpan di Firestore. Pilih foto yang lebih kecil."
+  );
+
+}
+
+
+// ============================================
+// 10. DATE & TIME
+// ============================================
 
 function getRecordDate(record) {
 
@@ -1336,38 +1314,47 @@ function getRecordDate(record) {
   }
 
   return new Date();
+
 }
 
 
 function formatDate(date) {
 
   return new Intl.DateTimeFormat("id-ID", {
+
     day: "2-digit",
     month: "long",
     year: "numeric",
     timeZone: "Asia/Jakarta"
+
   }).format(date);
+
 }
 
 
 function formatTime(date) {
 
   return new Intl.DateTimeFormat("id-ID", {
+
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
     timeZone: "Asia/Jakarta"
+
   }).format(date);
+
 }
 
 
-function jakartaDayKey(date) {
+function jakartaDateKey(date) {
 
   const parts = new Intl.DateTimeFormat("en-GB", {
+
     timeZone: "Asia/Jakarta",
     year: "numeric",
     month: "2-digit",
     day: "2-digit"
+
   }).formatToParts(date);
 
   const values = Object.fromEntries(
@@ -1375,16 +1362,185 @@ function jakartaDayKey(date) {
   );
 
   return `${values.year}-${values.month}-${values.day}`;
+
 }
 
 
-// =============================================
-// 12. SAFE HTML & IMAGE URL
-// =============================================
+// ============================================
+// 11. SAVE VEHICLE DATA TO FIRESTORE
+// ============================================
+
+recordForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (isSaving) return;
+
+  hideMessage();
+
+  const plate = plateInput.value.trim().toUpperCase();
+  const brand = brandInput.value.trim();
+  const color = colorInput.value.trim();
+
+  const service = serviceInput.value;
+  const worker = workerInput.value;
+
+  const photo = photoInput.files?.[0];
+
+
+  // Validate all fields.
+
+  if (!plate || !brand || !color || !service || !worker) {
+
+    showMessage(
+      "Lengkapi seluruh informasi kendaraan.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const photoError = validatePhoto(photo);
+
+  if (photoError) {
+
+    showMessage(photoError, "error");
+
+    return;
+
+  }
+
+
+  isSaving = true;
+
+  saveButton.disabled = true;
+
+  saveButton.textContent = "Menyiapkan data...";
+
+  progressBox.classList.remove("hidden");
+
+  progressFill.style.width = "5%";
+
+  progressPercent.textContent = "5%";
+
+
+  try {
+
+    // STEP 1: Compress image.
+
+    const compressed = await compressImage(photo);
+
+    progressFill.style.width = "65%";
+
+    progressPercent.textContent = "65%";
+
+    progressLabel.textContent =
+      "Foto berhasil dioptimalkan. Menyimpan data...";
+
+
+    // STEP 2: Prepare document.
+
+    const recordData = {
+
+      plate: plate,
+
+      brand: brand,
+
+      color: color,
+
+      service: service,
+
+      worker: worker,
+
+      // Photo saved directly in Firestore.
+      photoData: compressed.dataURL,
+
+      imageWidth: compressed.width,
+
+      imageHeight: compressed.height,
+
+      imageSize: compressed.size,
+
+      createdAt: serverTimestamp(),
+
+      createdAtClient: Date.now()
+
+    };
+
+
+    // STEP 3: Save to collection.
+
+    const documentReference = await addDoc(
+      collection(db, "car_records"),
+      recordData
+    );
+
+
+    // STEP 4: Success.
+
+    progressFill.style.width = "100%";
+
+    progressPercent.textContent = "100%";
+
+    progressLabel.textContent = "Data berhasil disimpan!";
+
+    recordForm.reset();
+
+    clearPhoto();
+
+    showMessage(
+      `Berhasil disimpan. ID data: ${documentReference.id}`,
+      "success"
+    );
+
+    showToast("Kendaraan berhasil disimpan!");
+
+
+    console.log(
+      "VEHICLE SAVED:",
+      documentReference.id
+    );
+
+
+  } catch (error) {
+
+    console.error("SAVE ERROR:", error);
+
+    const errorMessage = explainError(error);
+
+    showMessage(errorMessage, "error");
+
+    showToast(errorMessage);
+
+  } finally {
+
+    isSaving = false;
+
+    saveButton.disabled = false;
+
+    saveButton.textContent = "Simpan Data Kendaraan";
+
+    setTimeout(() => {
+
+      progressBox.classList.add("hidden");
+
+      progressFill.style.width = "0%";
+
+    }, 1800);
+
+  }
+
+});
+
+
+// ============================================
+// 12. SAFE DATA HANDLING
+// ============================================
 
 function escapeHTML(value) {
 
-  return String(value ?? "").replace(/[&<>"']/g, character => {
+  return String(value ?? "").replace(/[&<>"']/g, char => {
 
     const entities = {
       "&": "&amp;",
@@ -1394,262 +1550,60 @@ function escapeHTML(value) {
       "'": "&#039;"
     };
 
-    return entities[character];
-  });
-}
-
-
-function safeImageURL(value) {
-
-  try {
-    const url = new URL(String(value || ""));
-
-    if (url.protocol !== "https:") return "";
-
-    return url.href;
-
-  } catch {
-    return "";
-  }
-}
-
-
-// =============================================
-// 13. UPLOAD PHOTO TO FIREBASE STORAGE
-// =============================================
-
-function uploadCarPhoto(file, filePath) {
-
-  return new Promise((resolve, reject) => {
-
-    if (!requireAdmin()) {
-      reject(new Error("Admin UID tidak valid."));
-      return;
-    }
-
-    const imageRef = ref(storage, filePath);
-
-    const uploadTask = uploadBytesResumable(
-      imageRef,
-      file,
-      { contentType: file.type }
-    );
-
-    uploadTask.on(
-
-      "state_changed",
-
-      (snapshot) => {
-
-        const progress = Math.round(
-          (snapshot.bytesTransferred / snapshot.totalBytes) * 100
-        );
-
-        progressFill.style.width = progress + "%";
-        progressPercent.textContent = progress + "%";
-
-        progressLabel.textContent =
-          progress >= 100
-            ? "Menyelesaikan upload..."
-            : "Mengunggah foto...";
-      },
-
-      (error) => reject(error),
-
-      async () => {
-
-        try {
-
-          const downloadURL = await getDownloadURL(
-            uploadTask.snapshot.ref
-          );
-
-          resolve(downloadURL);
-
-        } catch (error) {
-          reject(error);
-        }
-
-      }
-
-    );
+    return entities[char];
 
   });
+
 }
 
 
-// =============================================
-// 14. SAVE VEHICLE DATA
-// =============================================
+function getPhotoSource(record) {
 
-recordForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  // Pemeriksaan UID sebelum operasi database.
-  if (!requireAdmin()) return;
-
-  const user = auth.currentUser;
-
-  const plate = plateInput.value.trim().toUpperCase();
-  const brand = brandInput.value.trim();
-  const color = colorInput.value.trim();
-  const service = serviceInput.value;
-  const worker = workerInput.value;
-  const photo = photoInput.files?.[0];
-
-  if (!plate || !brand || !color || !service || !worker) {
-    showToast("Lengkapi seluruh data kendaraan.");
-    return;
+  // New records: compressed Base64 data URI.
+  if (
+    typeof record.photoData === "string" &&
+    record.photoData.startsWith("data:image/")
+  ) {
+    return record.photoData;
   }
 
-  if (!photo) {
-    showToast("Upload foto kendaraan terlebih dahulu.");
-    return;
-  }
+  // Compatibility with older records using Firebase Storage.
+  if (typeof record.photoURL === "string") {
 
-  if (!photo.type.startsWith("image/")) {
-    showToast("File yang dipilih bukan gambar.");
-    return;
-  }
+    try {
 
-  if (photo.size > 10 * 1024 * 1024) {
-    showToast("Ukuran foto maksimal 10 MB.");
-    return;
-  }
+      const url = new URL(record.photoURL);
 
-  saveButton.disabled = true;
-  saveButton.textContent = "Memproses data...";
-
-  uploadProgress.classList.remove("hidden");
-  progressFill.style.width = "0%";
-  progressPercent.textContent = "0%";
-  progressLabel.textContent = "Mengunggah foto...";
-
-  let uploadedPath = null;
-
-  try {
-
-    // UID diperiksa kembali sebelum upload.
-    if (!requireAdmin()) {
-      throw new Error("Akses admin tidak valid.");
-    }
-
-    // ID file unik.
-    const uniqueID = crypto.randomUUID();
-
-    const extension = (
-      photo.name.split(".").pop() || "jpg"
-    ).replace(/[^a-zA-Z0-9]/g, "").toLowerCase() || "jpg";
-
-    uploadedPath = `car-records/${user.uid}/${uniqueID}.${extension}`;
-
-
-    // Upload foto ke Firebase Storage.
-    const photoURL = await uploadCarPhoto(
-      photo,
-      uploadedPath
-    );
-
-
-    // UID diperiksa sebelum menulis Firestore.
-    if (!requireAdmin()) {
-      throw new Error("Akses admin tidak valid.");
-    }
-
-
-    // Data kendaraan.
-    const recordData = {
-
-      plate,
-      brand,
-      color,
-
-      service,
-      worker,
-
-      photoURL,
-      storagePath: uploadedPath,
-
-      createdBy: user.uid,
-
-      createdAt: serverTimestamp(),
-
-      // Cadangan untuk tampilan sebelum timestamp server tersedia.
-      createdAtClient: Date.now()
-
-    };
-
-
-    // Simpan ke Firestore.
-    await addDoc(
-      collection(db, "car_records"),
-      recordData
-    );
-
-
-    // Reset form.
-    recordForm.reset();
-    clearPhotoPreview();
-
-    progressFill.style.width = "100%";
-    progressPercent.textContent = "100%";
-
-    showToast("Data kendaraan berhasil disimpan.");
-
-  } catch (error) {
-
-    console.error("SAVE ERROR:", error);
-
-    // Hapus foto jika upload berhasil tetapi Firestore gagal.
-    if (uploadedPath) {
-
-      try {
-        await deleteObject(ref(storage, uploadedPath));
-      } catch (cleanupError) {
-        console.warn("File cleanup failed:", cleanupError);
+      if (url.protocol === "https:") {
+        return url.href;
       }
 
-    }
-
-    showToast(friendlyError(error));
-
-  } finally {
-
-    saveButton.disabled = false;
-    saveButton.textContent = "Simpan Data Kendaraan";
-
-    setTimeout(() => {
-      uploadProgress.classList.add("hidden");
-      progressFill.style.width = "0%";
-    }, 1200);
+    } catch {}
 
   }
 
-});
+  return "";
+
+}
 
 
-// =============================================
-// 15. REALTIME FIRESTORE LISTENER
-// =============================================
+// ============================================
+// 13. FIRESTORE REALTIME LISTENER
+// ============================================
 
 function startRealtimeListener() {
 
-  // Pastikan hanya admin yang dapat memulai listener.
-  if (!requireAdmin()) return;
-
-  if (unsubscribeRecords) {
-    unsubscribeRecords();
-    unsubscribeRecords = null;
-  }
-
-  recordsGrid.innerHTML =
-    '<div class="loading-label">Mengambil data kendaraan...</div>';
+  recordsGrid.innerHTML = `
+    <div class="loading">
+      Mengambil data kendaraan dari Firebase...
+    </div>
+  `;
 
   const recordsQuery = query(
     collection(db, "car_records"),
     orderBy("createdAt", "desc")
   );
+
 
   unsubscribeRecords = onSnapshot(
 
@@ -1657,32 +1611,39 @@ function startRealtimeListener() {
 
     (snapshot) => {
 
-      if (!requireAdmin()) return;
+      allRecords = snapshot.docs.map(doc => ({
 
-      allRecords = snapshot.docs.map(document => ({
-        id: document.id,
-        ...document.data()
+        id: doc.id,
+        ...doc.data()
+
       }));
 
       renderDashboard();
+
       renderRecords();
+
+      console.log(
+        "Firestore records loaded:",
+        allRecords.length
+      );
 
     },
 
     (error) => {
 
-      console.error("FIRESTORE ERROR:", error);
+      console.error("FIRESTORE LISTENER ERROR:", error);
 
-      recordsGrid.innerHTML = `
-        <div class="empty-state">
-          <div>
-            <strong>Gagal memuat data</strong>
-            <p>${escapeHTML(friendlyError(error))}</p>
-          </div>
-        </div>
-      `;
+      recordsGrid.innerHTML = "";
 
-      showToast(friendlyError(error));
+      emptyState.classList.remove("hidden");
+
+      emptyTitle.textContent =
+        "Gagal memuat data";
+
+      emptyDescription.textContent =
+        explainError(error);
+
+      showToast(explainError(error));
 
     }
 
@@ -1691,69 +1652,86 @@ function startRealtimeListener() {
 }
 
 
-// =============================================
-// 16. DASHBOARD STATISTICS
-// =============================================
+// ============================================
+// 14. DASHBOARD STATISTICS
+// ============================================
 
 function renderDashboard() {
 
-  const today = jakartaDayKey(new Date());
+  const today = jakartaDateKey(new Date());
 
   const todayRecords = allRecords.filter(record => {
-    return jakartaDayKey(getRecordDate(record)) === today;
+
+    return jakartaDateKey(
+      getRecordDate(record)
+    ) === today;
+
   });
+
 
   const premiumRecords = allRecords.filter(record => {
+
     return record.service === "Premium Carwash";
+
   });
 
+
   totalCount.textContent = allRecords.length;
+
   todayCount.textContent = todayRecords.length;
+
   premiumCount.textContent = premiumRecords.length;
 
 }
 
 
-// =============================================
-// 17. RENDER VEHICLE CARDS
-// =============================================
+// ============================================
+// 15. VEHICLE CARD RENDERER
+// ============================================
 
 function renderRecords() {
 
-  const searchTerm = searchInput.value
+  const search = searchInput.value
     .trim()
     .toLowerCase();
 
-  const filteredRecords = allRecords.filter(record => {
+
+  const filtered = allRecords.filter(record => {
 
     const searchableText = [
+
       record.plate,
       record.brand,
       record.color,
       record.service,
       record.worker
+
     ].join(" ").toLowerCase();
 
-    return searchableText.includes(searchTerm);
+    return searchableText.includes(search);
 
   });
 
+
   recordsGrid.innerHTML = "";
 
-  if (filteredRecords.length === 0) {
+
+  if (filtered.length === 0) {
 
     emptyState.classList.remove("hidden");
 
     if (allRecords.length === 0) {
 
-      emptyTitle.textContent = "Belum ada kendaraan";
+      emptyTitle.textContent =
+        "Belum ada kendaraan";
 
       emptyDescription.textContent =
-        "Data kendaraan yang kamu simpan akan muncul di sini.";
+        "Data yang kamu simpan akan muncul di sini.";
 
     } else {
 
-      emptyTitle.textContent = "Kendaraan tidak ditemukan";
+      emptyTitle.textContent =
+        "Kendaraan tidak ditemukan";
 
       emptyDescription.textContent =
         "Coba gunakan plat nomor, merek, atau warna lainnya.";
@@ -1761,95 +1739,131 @@ function renderRecords() {
     }
 
     return;
+
   }
+
 
   emptyState.classList.add("hidden");
 
 
-  filteredRecords.forEach(record => {
+  filtered.forEach(record => {
 
     const date = getRecordDate(record);
-    const imageURL = safeImageURL(record.photoURL);
+
+    const photoSource = getPhotoSource(record);
 
     const card = document.createElement("article");
 
-    card.className = "record-card";
+    card.className = "vehicle";
 
-    const imageMarkup = imageURL
-      ? `
-        <div class="record-image">
-          <img
-            src="${escapeHTML(imageURL)}"
-            alt="Foto ${escapeHTML(record.brand || "kendaraan")}"
-            loading="lazy"
-          >
-        </div>
-      `
-      : `
-        <div class="record-image">
-          <div class="record-image-placeholder">
-            Foto tidak tersedia
+
+    // Image.
+
+    const imageContainer = document.createElement("div");
+
+    imageContainer.className = "vehicle-image";
+
+
+    if (photoSource) {
+
+      const img = document.createElement("img");
+
+      img.src = photoSource;
+
+      img.alt = "Foto " + (record.brand || "kendaraan");
+
+      img.loading = "lazy";
+
+      img.onerror = () => {
+
+        imageContainer.innerHTML = `
+          <div class="image-fallback">
+            Foto tidak dapat ditampilkan
           </div>
+        `;
+
+      };
+
+      imageContainer.appendChild(img);
+
+    } else {
+
+      imageContainer.innerHTML = `
+        <div class="image-fallback">
+          Foto tidak tersedia
         </div>
       `;
 
-    card.innerHTML = `
+    }
 
-      ${imageMarkup}
 
-      <div class="record-content">
+    // Details.
 
-        <div class="record-top">
+    const body = document.createElement("div");
 
-          <div>
-            <h3 class="record-brand">
-              ${escapeHTML(record.brand || "-")}
-            </h3>
+    body.className = "vehicle-body";
 
-            <div class="record-plate">
-              ${escapeHTML(record.plate || "-")}
-            </div>
-          </div>
+    body.innerHTML = `
 
-          <span class="service-tag">
-            ${escapeHTML(record.service || "-")}
-          </span>
+      <div class="vehicle-heading">
 
-        </div>
+        <div>
 
-        <div class="detail-list">
+          <h3 class="vehicle-name">
+            ${escapeHTML(record.brand || "-")}
+          </h3>
 
-          <div class="detail-row">
-            <span>Warna kendaraan</span>
-            <strong>${escapeHTML(record.color || "-")}</strong>
-          </div>
-
-          <div class="detail-row">
-            <span>Jenis pengerjaan</span>
-            <strong>${escapeHTML(record.service || "-")}</strong>
-          </div>
-
-          <div class="detail-row">
-            <span>Dikerjakan oleh</span>
-            <strong>${escapeHTML(record.worker || "-")}</strong>
+          <div class="vehicle-plate">
+            ${escapeHTML(record.plate || "-")}
           </div>
 
         </div>
 
-        <div class="record-footer">
+        <span class="tag">
+          ${escapeHTML(record.service || "-")}
+        </span>
 
-          <div class="record-date">
-            ${escapeHTML(formatDate(date))}
-          </div>
+      </div>
 
-          <div class="record-time">
-            ${escapeHTML(formatTime(date))} WIB
-          </div>
 
+      <div class="detail-list">
+
+        <div class="detail">
+          <span>Warna kendaraan</span>
+          <strong>${escapeHTML(record.color || "-")}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Jenis pengerjaan</span>
+          <strong>${escapeHTML(record.service || "-")}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Dikerjakan oleh</span>
+          <strong>${escapeHTML(record.worker || "-")}</strong>
         </div>
 
       </div>
+
+
+      <div class="vehicle-footer">
+
+        <div class="date">
+          ${escapeHTML(formatDate(date))}
+        </div>
+
+        <div class="time">
+          ${escapeHTML(formatTime(date))} WIB
+        </div>
+
+      </div>
+
     `;
+
+
+    card.appendChild(imageContainer);
+
+    card.appendChild(body);
 
     recordsGrid.appendChild(card);
 
@@ -1858,18 +1872,25 @@ function renderRecords() {
 }
 
 
-// =============================================
-// 18. SEARCH
-// =============================================
+// ============================================
+// 16. SEARCH
+// ============================================
 
-searchInput.addEventListener("input", () => {
-  renderRecords();
-});
+searchInput.addEventListener("input", renderRecords);
 
 
-console.log("CAR RECORD INITIALIZED");
-console.log("Admin UID whitelist:", ADMIN_UIDS);
+// ============================================
+// 17. INITIALIZE
+// ============================================
+
+startRealtimeListener();
+
+console.log("CAR RECORD READY");
+console.log("Firebase project:", firebaseConfig.projectId);
+console.log("Collection: car_records");
+console.log("Image storage: Cloud Firestore");
 
 </script>
+
 </body>
 </html>
